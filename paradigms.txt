@@ -3862,7 +3862,7 @@
 
 
 
--paradigm: num-2-4
+-paradigm: num-2
  -flex: <0>.
   gramm:
  -flex: <0>.
@@ -3873,10 +3873,6 @@
   gramm: acc
  -flex: <0>.ve
   gramm: abl
- -flex: <1>.a
-  gramm: f
- -flex: <1>.e
-  gramm: f,nonst
  -flex: <0>.
   gramm: m,nom
  -flex: <0>.ve
@@ -3901,66 +3897,32 @@
   gramm: f,acc,nonst
  -flex: <1>.eve
   gramm: f,abl,nonst
- -flex: <0>.
-  gramm: m,nom,indef
- -flex: <0>.ve
-  gramm: m,gen_dat,indef
- -flex: <0>.
-  gramm: m,acc,indef
- -flex: <0>.ve
-  gramm: m,abl,indef
  -flex: <0>.të
   gramm: m,nom,def
- -flex: <0>.ve
-  gramm: m,gen_dat,def
  -flex: <0>.vet
   gramm: m,gen_dat,def,nonst
  -flex: <0>.të
   gramm: m,acc,def
- -flex: <0>.ve
-  gramm: m,abl,def
  -flex: <0>.vet
   gramm: m,abl,def,nonst
- -flex: <1>.a
-  gramm: f,nom,indef
- -flex: <1>.ave
-  gramm: f,gen_dat,indef
- -flex: <1>.a
-  gramm: f,acc,indef
- -flex: <1>.ave
-  gramm: f,abl,indef
- -flex: <1>.ash
-  gramm: f,abl2,indef
- -flex: <1>.e
-  gramm: f,nom,indef,nonst
- -flex: <1>.eve
-  gramm: f,gen_dat,indef,nonst
- -flex: <1>.e
-  gramm: f,acc,indef,nonst
- -flex: <1>.eve
-  gramm: f,abl,indef,nonst
  -flex: <1>.at
   gramm: f,nom,def
- -flex: <1>.ave
-  gramm: f,gen_dat,def
  -flex: <1>.avet
   gramm: f,gen_dat,def,nonst
  -flex: <1>.at
   gramm: f,acc,def
- -flex: <1>.ave
-  gramm: f,abl,def
  -flex: <1>.avet
   gramm: f,abl,def,nonst
  -flex: <1>.et
   gramm: f,nom,def,nonst
  -flex: <1>.eve
-  gramm: f,gen_dat,def,nonst
+  gramm: f,gen_dat,nonst
  -flex: <1>.evet
   gramm: f,gen_dat,def,nonst
  -flex: <1>.et
   gramm: f,acc,def,nonst
  -flex: <1>.eve
-  gramm: f,abl,def,nonst
+  gramm: f,abl,nonst
  -flex: <1>.evet
   gramm: f,abl,def,nonst
 
@@ -4818,6 +4780,55 @@
  -flex: <0>.vet
   gramm: pl,abl,def,nonst
 
+-paradigm: indef-pro-gjithë
+ -flex: <0>.
+  gramm: m,sg
+ -flex: <0>.
+  gramm: f,sg
+ -flex: <0>.
+  gramm: m,pl
+ -flex: <1>.a
+  gramm: f,pl
+ -flex: <1>.i
+  gramm: m,sg,nom,def
+ -flex: <1>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <1>.in
+  gramm: m,sg,acc,def
+ -flex: <1>.it
+  gramm: m,sg,abl,def
+ -flex: <1>.a
+  gramm: f,sg,nom,def
+ -flex: <1>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <1>.ën
+  gramm: f,sg,acc,def
+ -flex: <1>.ës
+  gramm: f,sg,abl,def
+ -flex: <0>.t
+  gramm: m,pl,nom,def
+ -flex: <0>.ve
+  gramm: m,pl,gen_dat
+ -flex: <0>.vet
+  gramm: m,pl,gen_dat,def,nonst
+ -flex: <0>.t
+  gramm: m,pl,acc,def
+ -flex: <0>.ve
+  gramm: m,pl,abl
+ -flex: <0>.vet
+  gramm: m,pl,abl,def,nonst
+ -flex: <1>.at
+  gramm: f,pl,nom,def
+ -flex: <1>.ave
+  gramm: f,pl,gen_dat
+ -flex: <1>.avet
+  gramm: f,pl,gen_dat,def,nonst
+ -flex: <1>.at
+  gramm: f,pl,acc,def
+ -flex: <1>.ave
+  gramm: f,pl,abl
+ -flex: <1>.avet
+  gramm: f,pl,abl,def,nonst
 -paradigm: dem-pro-tillë
  -flex: <0>.
   gramm: m,sg

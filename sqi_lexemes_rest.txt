@@ -3074,7 +3074,7 @@
  lex: dy
  stem: dy.|dyj.
  gramm: NUM,alb
- paradigm: num-2-4
+ paradigm: num-2
  trans_en: two
 
 -lexeme
@@ -4637,7 +4637,6 @@
  lex: gjithsesi
  stem: gjithsesi.
  gramm: ADV,alb,deriv
- lexref: gjithësesi
  paradigm: unchangeable
  trans_en: no matter how; however
 
@@ -4667,7 +4666,7 @@
  stem: gjith.|NOSTEM.
  gramm: PRO,nonst,alb
  paradigm: unchangeable
- paradigm: dem-pro-tillë
+ paradigm: indef-pro-gjithë
  trans_en: all
 
 -lexeme
@@ -4675,7 +4674,7 @@
  stem: gjithë.|gjith.
  gramm: PRO,alb
  paradigm: unchangeable
- paradigm: dem-pro-tillë
+ paradigm: indef-pro-gjithë
  trans_en: all
 
 -lexeme
@@ -4686,9 +4685,9 @@
  trans_en: all in all
 
 -lexeme
- lex: gjithësesi
+ lex: gjithsesi
  stem: gjithësesi.
- gramm: ADV,alb,deriv
+ gramm: ADV,nonst,alb,deriv
  paradigm: unchangeable
  trans_en: no matter how; however
 
@@ -8490,13 +8489,6 @@
  trans_en: on, upon
 
 -lexeme
- lex: mbëdhjetë
- stem: mbëdhjetë.
- gramm: FORM,alb,deriv
- paradigm: unchangeable
- trans_en: -and-ten (10)
-
--lexeme
  lex: me
  stem: me.
  gramm: PR,with_acc
@@ -9674,6 +9666,13 @@
  trans_en: from, toward
 
 -lexeme
+ lex: nga
+ stem: nga.
+ gramm: CONJ,alb
+ paradigm: unchangeable
+ trans_en: from, toward where
+
+-lexeme
  lex: ngadalë
  stem: ngadal.
  gramm: ADV,nonst,alb,deriv
@@ -10546,13 +10545,6 @@
 -lexeme
  lex: nën
  stem: nën.
- gramm: FORM,alb
- paradigm: unchangeable
- trans_en: sub-, under-, hypo-
-
--lexeme
- lex: nën
- stem: nën.
  gramm: PR,with_acc,alb
  paradigm: unchangeable
  trans_en: under
@@ -10820,6 +10812,13 @@
  lex: pa
  stem: pa.
  gramm: PR,with_acc,alb
+ paradigm: unchangeable
+ trans_en: without
+
+-lexeme
+ lex: pa
+ stem: pa.
+ gramm: PART,alb
  paradigm: unchangeable
  trans_en: without
 
@@ -17280,7 +17279,7 @@
  stem: tërë.|tër.
  gramm: PRO,unknwn
  paradigm: unchangeable
- paradigm: dem-pro-tillë
+ paradigm: indef-pro-gjithë
  trans_en: (the) entire, whole
 
 -lexeme
@@ -18653,13 +18652,6 @@
  gramm: ADV,alb,borr,slav,deriv
  paradigm: unchangeable
  trans_en: with (a) yearning heart
-
--lexeme
- lex: zet
- stem: zet.
- gramm: FORM,alb
- paradigm: unchangeable
- trans_en: -ten (10)
 
 -lexeme
  lex: zgjeshur

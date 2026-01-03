@@ -2918,6 +2918,13 @@
  trans_en: Matrënga (surname)
 
 -lexeme
+ lex: Medinë
+ stem: medina.|medinë.|medin.
+ gramm: NOUN,f,inanim
+ paradigm: 3a
+ trans_en: Medina
+
+-lexeme
  lex: Medvedev
  stem: medvedevë.|medvedev.
  gramm: NOUN,m,anim
@@ -2974,6 +2981,13 @@
  gramm: NOUN,f,inanim
  paradigm: 3a
  trans_en: Mexico
+
+-lexeme
+ lex: Mekë
+ stem: meka.|mekë.|mek.
+ gramm: NOUN,f,inanim
+ paradigm: 3a
+ trans_en: Mecca
 
 -lexeme
  lex: Merkel
@@ -66487,7 +66501,7 @@
  lex: islam
  stem: islamë.|islam.
  gramm: NOUN,m,inanim,borr,turk
- paradigm: 2a
+ paradigm: 1a
  trans_en: Islam
 
 -lexeme

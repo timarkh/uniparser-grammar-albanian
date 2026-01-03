@@ -20437,7 +20437,7 @@
  lex: kruaj
  stem: krua.|kru.|kro.
  gramm: V,med,alb
- paradigm: shkruaj
+ paradigm: shkruaj-1
  trans_en: scratch an itch; itch
 
 -lexeme
@@ -20445,8 +20445,23 @@
  stem: krue.//krrue.|kru.//krru.
  gramm: V,med,nonst,Gheg,alb
  lexref: kruaj
- paradigm: shkruej
+ paradigm: shkruej-1
  trans_en: scratch an itch; itch
+
+-lexeme
+ lex: kruaj
+ stem: krua.|kru.|kro.
+ gramm: V,vt,alb
+ paradigm: shkruaj
+ trans_en: scratch an itch
+
+-lexeme
+ lex: kruej
+ stem: krue.//krrue.|kru.//krru.
+ gramm: V,vt,nonst,Gheg,alb
+ lexref: kruaj
+ paradigm: shkruej
+ trans_en: scratch an itch
 
 -lexeme
  lex: krusem
