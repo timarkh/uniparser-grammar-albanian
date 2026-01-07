@@ -106432,7 +106432,7 @@
 
 -lexeme
  lex: madhe
- stem: mëdha.|madhe.|madhej.|madhj.
+ stem: madhe.|madhe.|madhej.|madhj.
  gramm: NOUN,f,anim,alb,deriv
  paradigm: 3b
  paradigm: 5a

@@ -16,38 +16,248 @@ LIST Verbs = vi vt med;
 LIST Poss = "im" "yt" "tij" "saj" "ynë" "juaj" "tyre" "vet";
 LIST Weekdays = "hënë" "martë" "mërkurë" "enjte" "premte" "shtunë" "diel";
 LIST Clitics = "<më>"i "<ma>"i "<të>"i "<ta>"i "<i>"i "<na>"i "<ju>"i "<u>"i "<ia>"i "<ja>"i "<ua>"i "<iu>"i;
-# The pronominal clitic "e" is not included in the list of clitics, because sometimes it is problematic.
-SET BOSPunct = (punct) | BOS;
+# The pronominal clitic e is not included in the list of clitics, because it can be a conjunction.
+SET BOSPunct = ("." "," "?" "!" ";") | BOS;
 
 SECTION    # Inter-POS homonymy
-# Alb ajo: PRO vs. V (ajoj-imp.2sg)
+# Alb ajo: PRO ajo 'she, that' vs. V ajoj 'swell wood with water' (imp 2 sg)
 REMOVE (V) IF (0 ("<ajo>"i));
 
-# Alb tha: not a nonstandard participle
-REMOVE (ptcp) IF (0 ("<tha>"i))
-					 (-1 (CLIT_PRO))
-					 (NEGATE -2 ("<me>"i));
+# Alb ditë: NOUN ditë 'day' vs. V di 'know' (Gheg ptcp)
+# Disable in Gheg texts (kam ditë).
+REMOVE (ptcp) IF (0 ("<ditë>"i));
 
-# Alb prej: PR vs. V (prej-imp.2sg, prs.1sg)
+# Alb do: VB_PART vs. V dua 'want'
+SELECT (VB_PART) IF (0 ("<do>"i))
+					(-1 (PRO 1 sg nom))
+					(NEGATE -2 ("<nga>"i) OR ("<tek>"i) OR ("<te>"i))
+					(NEGATE 2 (sbjv 2 sg) OR (sbjv 3 sg))
+					(NEGATE 3 (sbjv 2 sg) OR (sbjv 3 sg));
+SELECT (VB_PART) IF (0 ("<do>"i))
+					(1 (V 1) OR (V 2) OR (V 3));
+SELECT (VB_PART) IF (0 ("<do>"i))
+					(2 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
+SELECT (VB_PART) IF (0 ("<do>"i))
+					(1 ("të"i))
+					(2 Clitics)
+					(3 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
+SELECT (VB_PART) IF (0 ("<do>"i))
+					(1 ("të"i))
+				   (2 ("na"i))
+					(3 ("<i>"i) OR ("<e>"i))
+					(4 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
+SELECT (VB_PART) IF (0 ("<do>"i))
+				   (1 ("na"i))
+					(2 ("<i>"i) OR ("<e>"i))
+					(3 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
+SELECT (V) IF (0 ("<do>"i))
+		        (1 (CONJ))
+			     (NEGATE 1 ("<e>"i) OR ("<ja>"i));
+
+# Alb duke: VB_PART vs. NOUN dukë 'duke; look' (resolve in analytical Gerundial constructions)
+SELECT (VB_PART) IF (0 ("<duke>"i))
+				   	(1 (ptcp));
+REMOVE (NOUN) IF (0 ("<duke>"i))
+					(1 Clitics OR ("<e>"i) OR ("<mos>"i))
+					(NEGATE 1 ("<të>"));
+
+# Alb dhe: CONJ 'and' vs. V jap 'give' (aor 2 sg) vs. NOUN dhe 'land'
+SELECT (CONJ) IF (0 ("<dhe>"i))
+				 	(-1 ("<të>"i) OR ("<ju>"i) OR ("<nuk>"i) OR ("<mos>"i));
+SELECT (V) IF (0 ("<dhe>"i))
+              (-1 ("<na>"i) OR ("<i>"i) OR ("<u>"i) OR ("<ma>"i) OR ("<ia>"i));
+REMOVE (V) IF (0 ("<dhe>"i))
+				(-1 (NOUN nom sg def));
+REMOVE (V) IF (0 ("<dhe>"i))
+				(1 ("<u>"i) OR ("<ua>"i));
+REMOVE (V) IF (0 ("<dhe>"i))
+				(1 (V))
+				(NEGATE 1 (NOUN) OR (A));
+REMOVE (V) IF (0 ("<dhe>"i))
+            (-1 (V 1) OR (V 2) OR (V 3))
+				(NEGATE -1 (NOUN) OR (A));
+REMOVE (NOUN) IF (0 ("<dhe>"i))
+				 	(-1 (NOUN))
+					(NEGATE -1 (A indef))
+				 	(1 (NOUN));
+REMOVE (NOUN) IF (0 ("<dhe>"i))
+				 	(-1 (PRO 1 nom) OR (PRO 2 nom) OR (PRO 3 nom))
+				 	(NEGATE -1 ("ai"i) OR ("<të>"i));
+SELECT (CONJ) IF (0 ("<dhe>"i))
+				 	(-1 (V 1) OR (V 2) OR (V 3))
+				 	(1 (V 1) OR (V 2) OR (V 3));
+SELECT (CONJ) IF (0 ("<dhe>"i))
+				 	(-1 (A))
+				 	(1 (ART))
+				 	(2 (A));
+							  
+# Alb ka/ke/kanë: V kam 'have' vs. NOUN ka 'ox' vs. NOUN KE 'European Counsil' vs. PR ke 'to'
+SELECT (V) IF (0 ("<ka>"i) OR ("<ke>"i))
+				(1 (ptcp));	
+SELECT (V) IF (0 ("<ka>"i) OR ("<ke>"i))
+				(-1 ("<e>"i) OR Clitics);				 
+SELECT (V) IF (0 ("<ka>"i))
+				(-1 BOSPunct);	
+SELECT (V) IF (0 ("<ka>"i))
+				(1 (NUM));
+REMOVE (NOUN) IF (0 ("<ke>"i))
+				(1 (NUM));
+REMOVE (NOUN) IF (0 ("<kanë>"i));
+
+# Alb kisha: V kam 'have' (ipf 1 sg) vs. NOUN kishë 'church'
+REMOVE (NOUN) IF (0 ("<kisha>"i))
+					(1 (ptcp));
+REMOVE (NOUN) IF (0 ("<kisha>"i))
+			     	(-1 ("<unë>"i) OR Clitics);
+
+# Alb mbi: PR mbi 'over' vs. V mbij 'sprout' (Gheg ptcp, aor 3 sg pass)
+# Disable in Gheg texts (kam mbi).
+SELECT (PR) IF (0 ("<mbi>"i))
+			   (NEGATE -1 ("<u>"i));
+
+# Alb mund: PART vs. V mund 'overcome' vs. NOUN mund 'effort'
+SELECT (VB_PART) IF (0 ("<mund>"i))
+				    (1 ("<të>"i) OR ("<t>"i) OR ("<ta>"i))
+					 (NEGATE 2 (A) OR (NOUN));
+SELECT (VB_PART) IF (0 ("<mund>"i))
+				    (1 ("<t>"i))
+				    (2 ("<['’`´ʹʻʼʽ′’]>"r))
+					 (NEGATE 3 (A) OR (NOUN));
+SELECT (V aor) IF (0 ("<mundi>"i))
+				  (1 ("<të>"i) OR ("<t>"i) OR ("<ta>"i))
+				  (2 (V));
+SELECT (V aor) IF (0 ("<mundi>"i))
+				  (1 ("<të>"i) OR ("<t>"i))
+				  (2 Clitics);
+SELECT (V aor) IF (0 ("<mundi>"i))
+				  (1 ("<t>"i))
+				  (2 ("<['’`´ʹʻʼʽ′’]>"r))
+				  (3 Clitics);
+
+# Alb nga: PR nga 'from' vs. V ngas 'urge' (Gheg ptcp, aor 3 sg pass)
+# Disable in Gheg texts (kam nga, jam nga).
+REMOVE (V) IF (0 ("<nga>"i))
+			   (NEGATE -1 ("<u>"i));
+
+# Alb pa: PR pa 'without' vs. V shoh 'see' (aor 3 sg, Gheg ptcp)
+# Disable in Gheg texts (kam pa).
+REMOVE (ptcp) IF (0 ("<pa>"i));
+
+# Alb para: particle only before verbs.
+REMOVE (PART) IF (0 ("<para>"i))
+					(NEGATE 1 (CLIT_PRO) OR (V));
+
+# Alb parë: A (i) parë 'first' vs. V shoh 'see' (ptcp)
+REMOVE (ptcp) IF (0 ("<parë>"i))
+			     	(-1 (ART))
+					(-2 (NOUN));
+
+# Alb por: CONJ por 'but' vs. NOUN por 'pore'
+REMOVE (NOUN) IF (0 ("<por>"i))
+				   (NEGATE -1 ("<një>"i) OR (PR));
+
+# Alb prej: PR prej 'from' vs. V prej 'please' (imp 2sg, prs 1 sg)
 REMOVE (V) IF (0 ("<prej>"i));
 
-# Alb tek: not adjective before definite nouns. 03.01.2026
+# Alb si: ADV/CONJ si 'how, as' vs. NOUN sy 'eye' (nonst)
+# Disable in nonstandard texts.
+REMOVE (NOUN) IF (0 ("<si>"i));
+
+# Alb shumë: ADV vs. PRO 'many, much' vs. NOUN shumë 'sum'
+REMOVE (NOUN) IF (0 ("<shumë>"i))
+			     	(1 (NOUN acc indef) OR (NOUN gen_dat pl));
+REMOVE (ADV) IF (0 ("<shumë>"i))
+			     (1 (NOUN acc indef));
+SELECT (ADV) IF (0 ("<shumë>"i))
+			     (1 BOSPunct);
+
+# Alb tek: PR tek 'to' vs. A tek 'single'
 REMOVE (A) IF (0 ("<tek>"i))
-				  (1 (NOUN nom def));
+				(1 (NOUN nom def));
 
-# Alb a: not a particle if not in the beginning of the sentence. 04.01.2026
-REMOVE (PART) IF (0 ("<a>"i))
-			     	 (NEGATE -1 (".") OR (",") OR ("?") OR ("!") | BOS);
+# Alb tha: V them 'say' (aor 3 sg) vs. V them 'say' or thaj 'dry' (nonst ptcp)
+# Disable in nonstandard texts (kam tha).
+REMOVE (ptcp) IF (0 ("<tha>"i));
+#					 (-1 (CLIT_PRO))
+#					 (NEGATE -2 ("<me>"i));
 
-# No adverbs after të. 02.01.2026
+# Alb vet: PRO 'self' vs. NOUN ve 'egg' (nonst) vs. A (i) ve 'widowed' (nonst)
+# Disable in nonstandard texts.
+SELECT (PRO) IF (0 ("<vet>"i));
+
+# A vs. ADV: adverbs do not have prepositional articles (with the exception of collocations with së).
+SELECT (ADV) IF (0 ("<paku>"i) OR ("<shumti>"i) OR ("<pari>"i) OR ("<dyti>"i) OR ("<treti>"i) OR ("<katërti>"i) OR ("<fundi>"i) OR ("<fundmi>"i) OR ("<shpejti>"i))
+                (-1 ("<së>"i));
+REMOVE (ADV) IF (0 (A))
+                (-1 (ART));
+
+# A vs. ptcp: adjectives immediately after numerals are not participles.
+REMOVE (ptcp) IF (0 (A))
+			   (-1 ("<të>"i))
+			   (-2 (NUM));
+REMOVE (ptcp) IF (-1 ("<e>"i) OR ("<i>"i))
+					  (-2 (ADV))
+					  (-3 ("<më>"i));
+
+# A vs. ptcp: deverbal adjectives are always articulated and do not occur immediately after verbs.
+REMOVE (A) IF (0 (ptcp))
+			   (-1 (V 1) OR (V 2) OR (V 3));
+
+# A vs. other POS: adjectives in constructions with më.
+REMOVE (NOUN) IF (-1 ("<e>"i) OR ("<i>"i))
+				 (-2 ("<më>"i));
+REMOVE (V) IF (-1 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
+			 	 (-2 ("<më>"i));
+
+# ADV vs. other POS
 REMOVE (ADV) IF (0 (ADV) - (A))
-					 (-1 ("<të>"i));
+					(-1 ("<të>"i));
 REMOVE (ADV) IF (0 (ADV) - (V))
-					 (-1 ("<të>"i));
+					(-1 ("<të>"i));
+REMOVE (ADV) IF (0 (ADV) - (PR))
+					(1 ("<disa>"i));
 REMOVE (ADV) IF (0 (ADV) - (CLIT_PRO))
-					 (-1 ("<të>"i));
+					(-1 ("<të>"i));
+REMOVE (ADV) IF (0 (NOUN) - (ADV))
+				(-1 (NUM));
+REMOVE (NOUN) IF (0 (ADV) - (NOUN))
+					(-1 ("<më>"i));
+REMOVE (PR) IF (0 (ADV) - (PR))
+				(-1 ("<më>"i))
+				(NEGATE 1 (abl));
 
-# Alb verbs and clitics after negative particles s' and nuk. Upd 03.01.2026
+# ADV vs. other POS: bashkë is an adverb before me.
+SELECT (ADV) IF (0 ("<bashkë>"i))
+			    (1 ("<me>"i));
+
+# NOUN vs. A: after ablative prepositions.
+SELECT (NOUN) IF (0 (NOUN) - (A))
+				 (1 ("<të>"i) OR ("<së>"i))
+				 (-1 (PR with_abl))
+				 (NEGATE -1 ("<për>"i));
+
+# NOUN vs. V: words immediately after një are nouns.
+REMOVE (V) IF (0 (NOUN))
+			   (-1 ("<një>"i));
+
+# NOUN vs. ptcp: deverbal nouns are always articulated and do not occur immediately after verbs.
+REMOVE (NOUN) IF (0 (ptcp))
+			   (-1 (V 1) OR (V 2) OR (V 3));
+
+# NOUN vs. V: no finite verb forms immediately after kam.
+REMOVE (V) IF (0 (NOUN))
+				(NEGATE 0 (ptcp))
+				(-1 ("kam"i));
+
+# PR vs. other POS: prepositions derived from nouns and adverbs.
+SELECT (PR) IF (0 ("<gjatë>"i) OR ("<gjat>"i) OR ("<rreth>"i))
+				(1 (NOUN abl def) OR (PRO abl));
+SELECT (PR) IF (0 ("<para>"i) OR ("<pas>"i))
+				(1 (NOUN abl def) OR (PRO abl) OR (ADV) OR ("<disa>"i));
+SELECT (PR) IF (0 ("<poshtë>"i))
+				(1 (NOUN abl pl) OR (NOUN abl sg def));
+
+# V vs. other POS: only verbs occur in constructions with negative particles, do and mund.
 SELECT (V) IF (-1 ("<nuk>"i))
 				 (NEGATE 0 ("<do>"i));
 SELECT (V) IF (-1 Clitics OR ("<e>"i))
@@ -58,123 +268,13 @@ SELECT (V) IF (-1 ("<['’`´ʹʻʼʽ′’]>"r))
 SELECT (V) IF (-1 Clitics OR ("<e>"i))
 			  	 (-2 ("<['’`´ʹʻʼʽ′’]>"r))
 			  	 (-3 ("<s>"i));
-SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<e>"i) OR ("<i>"i))
-					 	  (-1 ("<nuk>"i));
-SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<e>"i) OR ("<i>"i))
-					 	  (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					 	  (-2 ("<s>"i));
-SELECT (CLIT_PRO dat_2sg) IF (0 ("<ta>"i))
-							 		 (-1 ("<nuk>"i));
-SELECT (CLIT_PRO dat_2sg) IF (0 ("<ta>"i))
-							 		 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-							 		 (-2 ("<s>"i));
-
-# Preposition nga is not a form of the verb ngas.
-# Не включать это правило в гегских текстах, т.к. там будет kam nga, jam nga
-REMOVE (V) IF (0 ("<nga>"i))
-			   (NEGATE -1 ("<u>"i));
-
-# Alb nga is a conjunction before a finite form of the verb. 02.01.2026
-SELECT (CONJ) IF (0 ("<nga>"i))
-			        (1 (V 1) OR (V 2) OR (V 3));
-SELECT (PR) IF (0 ("<nga>"i))
-			      (1 (NOUN nom def) OR ("<një>"i));
-
-# Preposition mbi is not a form of the verb mbij. 02.01.2026
-# Не включать это правило в гегских текстах, т.к. там будет ka mbi
-SELECT (PR) IF (0 ("<mbi>"i))
-			   (NEGATE -1 ("<u>"i));
-
-# Preposition pa is not a form of the verb shoh. 02.01.2026
-# Не включать это правило в гегских текстах.
-REMOVE (ptcp) IF (0 ("<pa>"i));
-
-# Alb ditë is not a form of the verb di. 02.01.2026
-# Не включать это правило в гегских текстах.
-REMOVE (ptcp) IF (0 ("<ditë>"i));
-
-# Conjunction si is not a form of the noun sy 'eye'. 02.01.2026
-# Не включать это правило в нестандартных текстах.
-REMOVE (NOUN) IF (0 ("<si>"i));
-
-# Alb vet is not a form of the noun or an adjective ve. 03.01.2026
-# Не включать это правило в нестандартных текстах.
-SELECT (PRO) IF (0 ("<vet>"i));
-
-# Bashkë (me) is an adverb. 18.05.2025
-SELECT (ADV) IF (0 ("<bashkë>"i))
-			    (1 ("<me>"i));
-			   
-# Alb dhe: and vs. give-aor.2sg vs. land. Upd 02.01.2026
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 ("<të>"i) OR ("<ju>"i) OR ("<nuk>"i) OR ("<mos>"i));
-SELECT (V) IF (0 ("<dhe>"i))
-              (-1 ("<na>"i) OR ("<i>"i) OR ("<u>"i) OR ("<ma>"i) OR ("<ia>"i));
-REMOVE (V) IF (0 ("<dhe>"i))
-              (1 (V));
-REMOVE (V) IF (0 ("<dhe>"i))
-              (-1 (V 1) OR (V 2) OR (V 3));
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 ("<më>"i))
-				 (-2 (V));
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 (NOUN))
-				 (1 (NOUN));
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 (V))
-				 (1 (V));
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 (A))
-				 (1 (A));
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 (A))
-				 (1 (ART))
-				 (2 (A));
-SELECT (CONJ) IF (0 ("<dhe>"i))
-				 (-1 (PRO 1 nom) OR (PRO 3 nom))
-				 (NEGATE -1 ("ai"i) OR ("ky"i));	
-REMOVE (NOUN) IF (0 ("<dhe>"i))
-				 	  (-1 (NOUN gen_dat def));
-
-# Alb kisha is not a noun before participle and after unë. 02.01.2026
-REMOVE (NOUN) IF (0 ("<kisha>"i))
-			     	  (1 (ptcp));
-REMOVE (NOUN) IF (0 ("<kisha>"i))
-			     	  (-1 ("unë"i));
-
-# Alb shumë is not a noun before an indefinite acc/nom noun and is an adverb in the end of the sentence. 02.01.2026
-REMOVE (NOUN) IF (0 ("<shumë>"i))
-			     	  (1 (NOUN acc indef));
-REMOVE (NOUN) IF (0 ("<shumë>"i))
-			     	  (1 (NOUN gen_dat pl));
-REMOVE (ADV) IF (0 ("<shumë>"i))
-			     	  (1 (NOUN acc indef));
-SELECT (ADV) IF (0 ("<shumë>"i))
-			     	 (1 (".") OR (",") OR ("?") OR ("!") | BOS);
-
-# The word "pari" means "first" when used in a definite form with an article. 01.01.2026
-SELECT (A def) IF (0 ("<pari>"i))
-			     		(-1 ("<i>"i));
-SELECT (ART) IF (0 ("<i>"i))
-					 (1 ("<pari>"i));
-SELECT (A def) IF (0 ("<parët>"i) OR ("<parit>"i) OR ("<parin>"i) OR ("<parën>"i) OR ("<parat>"i) OR ("<parëve>"i))
-			     		(-1 ("<të>"i));
-SELECT (ART) IF (0 ("<të>"i))
-					 (1 ("<parët>"i) OR ("<parit>"i) OR ("<parin>"i) OR ("<parën>"i) OR ("<parat>"i) OR ("<parëve>"i));
-
-# The word "parë" is not a noun after an article. 02.01.2026
-REMOVE (NOUN) IF (0 ("<parë>"i))
-			     	  (-1 (ART));
-
-# The word "gati" is not a noun in several constructions. 03.01.2026
-REMOVE (NOUN) IF (0 ("<gati>"i))
-			     	  (-1 ("jam") OR ("bëj"));
-								 
-# Alb nouns vs. adjectives vs. verbs in subjunctive (not always marked as sbjv): only verbs occur in constructions "do të jetë", "mund të gjeni", "(të) na e japin". They are not participles in constructions "mund të zënë". Upd 18.05.2025
-SELECT (V) IF (0 (V) OR (NOUN) OR (A))
+SELECT (V) IF (0 (V sbjv) - (NOUN))
+				 (-1 ("<mos>"i))
+				 (-2 ("<të>"i));
+SELECT (V) IF (0 (V) - (NOUN) - (A))
 			  (-1 ("të"i))
 			  (-2 ("<do>"i) OR ("<mund>"i));
-SELECT (V) IF (0 (V) OR (NOUN))
+SELECT (V) IF (0 (V) - (NOUN))
 			  (-1 ("të"i))
 			  (-2 ("<do>"i) OR ("<mund>"i));
 REMOVE (ptcp) IF (-1 ("të"i))
@@ -193,59 +293,65 @@ SELECT (V) IF (-1 ("<i>"i) OR ("<e>"i))
 			  (-2 ("na"i))
 			  (-3 ("<['’`´ʹʻʼʽ′’]>"r))			  
 			  (-4 ("<t>"i));
-SELECT (CLIT_PRO dat_1pl) IF (0 ("<na>"i))
-							 (1 ("<i>"i) OR ("<e>"i));
+
+# V vs. other POS.
+SELECT (ADV) IF (0 ("<sëmurë>"))
+				(-1 ("kam"i) OR ("jam"i));
+REMOVE (sbjv) IF (0 ("<përballë>"))
+				 (-1 ("kam"i) OR ("jam"i));
+REMOVE (sbjv) IF (-1 (V 1) OR (V 2) OR (V 3))
+					(NEGATE -1 (NOUN) OR (A) OR (ADV));
+
+# Constructions of the type "e kam të qartë", "sytë i kishte të fryrë".
+SELECT (ART acc sg dist) IF (0 ("<të>"i))
+				                (1 (A))
+					             (-1 ("kam"i))
+					             (-2 ("<e>"i));
+SELECT (ART acc pl dist) IF (0 ("<të>"i))
+				            (1 (A))
+					        (-1 ("kam"i))
+					        (-2 ("<i>"i));	
+SELECT (CLIT_PRO) IF (0 ("<e>"i))
+					 (1 ("kam"i))
+					 (2 ("<të>"i))
+					 (3 (A));
 SELECT (CLIT_PRO acc_3pl) IF (0 ("<i>"i))
-							 (-1 ("<na>"i));
-SELECT (CLIT_PRO acc_3sg) IF (0 ("<e>"i))
-							 (-1 ("<na>"i));
+							 (1 ("kam"i))
+							 (2 ("<të>"i))
+							 (3 (A));
+SELECT (A sg) IF (-1 ("<të>"i))
+			  (-2 ("kam"i))
+			  (-3 ("<e>"i));
+SELECT (A pl) IF (-1 ("<të>"i))
+			  (-2 ("kam"i))
+			  (-3 ("<i>"i));
+REMOVE (A indef) IF (-1 ("<të>"i))
+					(-2 ("kam"i))
+					(-3 ("<e>"i) OR ("<i>"i));
 
-# Alb me/në të vërtet(ë): "vërtet(ë)" is an accusative noun.
-SELECT (NOUN sg acc indef) IF (0 ("<vërtetë>"i) OR ("<vërtet>"i))
-							  (-1 ("<të>"i))
-					          (-2 ("<me>"i) or ("<në>"i));
-SELECT (ART f sg acc dist) IF (0 ("<të>"i))
-							  (1 ("<vërtetë>"i) OR ("<vërtet>"i))
-					          (-1 ("<me>"i) or ("<në>"i));
-							  
-# Alb verb "kam" vs. noun "ka" vs. preposition "ke" (resolve in analytical perfect forms, e.g. ka/ke/kanë filluar). Upd 03.01.2026
-SELECT (V) IF (0 ("<kanë>"i) OR ("<ka>"i) OR ("<ke>"i))
-				 (1 (ptcp));	
-SELECT (V) IF (0 ("<kanë>"i) OR ("<ka>"i) OR ("<ke>"i))
-				 (-1 ("<e>"i));				 
-SELECT (V) IF (0 ("<kanë>"i) OR ("<ka>"i) OR ("<ke>"i))
-				 (-1 (".") OR ("?") OR ("!") | BOS);	
-SELECT (V) IF (0 ("<kanë>"i) OR ("<ka>"i) OR ("<ke>"i))
-				 (1 (NUM));	
-
-# Alb duke: Gerund particle vs. noun "dukë" (resolve in analytical Gerund forms, e.g. duke filluar).
-SELECT (VB_PART) IF (0 ("<duke>"i))
-				    (1 (ptcp));	
-SELECT (VB_PART) IF (0 ("<duke>"i))
-				    (1 ("<na>"i))
-					(2 ("<i>"i) OR ("<e>"i))
-					(3 (ptcp));
-SELECT (VB_PART) IF (0 ("<duke>"i))
-					(1 Clitics OR ("<e>"i) OR ("<mos>"i))
-					(NEGATE 1 ("<të>"))
-					(2 (ptcp));
-SELECT (VB_PART) IF (0 ("<duke>"i))
-					(1 ("<mos>"i))
-					(2 Clitics OR ("<e>"i))
-					(3 (ptcp));
-
-# Prepositions gjatë, rreth, pas. 01.01.2026
-SELECT (PR) IF (0 ("<gjatë>"i) OR ("<gjat>"i) OR ("<rreth>"i))
-					(1 (NOUN abl def) OR (PRO abl));
-SELECT (PR) IF (0 ("<para>"i) OR ("<pas>"i))
-					(1 (PRO abl) OR (NOUN abl def));
-SELECT (PR) IF (0 ("<para>"i) OR ("<pas>"i))
-					(1 (ADV));
-SELECT (PR) IF (0 ("<poshtë>"i))
-					(1 (NOUN pl) OR (NOUN sg def));
+# Constructions of the type "sa më parë".
+SELECT (ADV) IF (0 ("<parë>"i) OR ("<mirë>"i))
+				(-1 ("<më>"i))
+				(-2 ("<sa>"i));
+REMOVE (V) IF (0 ("<pak>"i))
+			  (-1 ("<më>"i))
+			  (-2 ("<sa>"i));
+REMOVE (NOUN) IF (0 ("<shumë>"i))
+				 (-1 ("<më>"i))
+				 (-2 ("<sa>"i));
+REMOVE (ADV) IF (0 ("<shumë>"i))
+				(1 (NOUN pl indef))
+				(-1 ("<më>"i))
+				(-2 ("<sa>"i));
+SELECT (PART) IF (0 ("<më>"i))
+				(1 ("<parë>"i) OR ("<mirë>"i) OR ("<pak>"i) OR ("<shumë>"i))
+				(-1 ("<sa>"i));
+SELECT (CONJ) IF (0 ("<sa>"i))
+				(1 ("<më>"i))
+				(2 ("<parë>"i) OR ("<mirë>"i) OR ("<pak>"i) OR ("<shumë>"i));
 
 SECTION    # Verbs
-# Choose correct person for verbs in 1-3, sg, present tense: look at pronominal subjects. Upd 03.01.2026.
+# Person for verbs in 1-3 sg pres after pronominal subjects.
 SELECT (V ind pres act 1 sg) IF (0 Verbs)
 								(NEGATE 0 ("<mund>"i) OR ("<do>"i))
 								(-1 (PRO 1 sg nom))
@@ -259,40 +365,68 @@ SELECT (V ind pres act 3 sg) IF (0 Verbs)
 								(-1 (PRO 3 sg m nom) OR (PRO 3 sg f nom))
 								(NEGATE -2 ("<nga>"i) OR ("<tek>"i) OR ("<te>"i));
 REMOVE (V ind pres act 3 sg) IF (0 (V ind pres act 2 sg) - (V ind pres act 3 sg))
-										 (NEGATE 0 ("<mund>"i) OR ("<do>"i))
-										 (-1 (CLIT_PRO))
-										 (-2 (PRO 2 sg nom))
-										 (NEGATE -3 ("<nga>"i) OR ("<tek>"i) OR ("<te>"i));
+									(NEGATE 0 ("<mund>"i) OR ("<do>"i))
+									(-1 (CLIT_PRO))
+									(-2 (PRO 2 sg nom))
+									(NEGATE -3 ("<nga>"i) OR ("<tek>"i) OR ("<te>"i));
 
-# Imp,2,pl vs. prs,2,pl: future tense and modals. No intraclitics (typical for imperative) in such contexts. Upd 14.05.2025.
+# Imperative: no imperative forms (with or without intraclitics) after question words, personal pronouns and prepositions.
 REMOVE (V imp) IF (-1 Questions);
 REMOVE (V imp) IF (-1 Clitics OR ("<e>"i))
 				  (-2 Questions);
 REMOVE (CLIT_PRO) IF (0 (V imp))
 						(-1 (PRO 1 sg nom) OR (PRO 2 sg nom) OR (PRO 3 sg m nom) OR (PRO 3 sg f nom));
-REMOVE (V imp) IF (-1 (PRO 1 sg nom) OR (PRO 2 sg nom) OR (PRO 3 sg m nom) OR (PRO 3 sg f nom));			  
+REMOVE (V imp) IF (-1 (PRO 1 sg nom) OR (PRO 2 sg nom) OR (PRO 3 sg m nom) OR (PRO 3 sg f nom));			
 REMOVE (V imp) IF (-1 Clitics or ("<të>"i))
 				  (-2 Verbs)
-				  (NEGATE -2 ("<dhe>"i));			  
-					  
-# Analytical perfect (select "participle", not "adjective").
-SELECT (ptcp) IF (0 (ptcp) - (A))
-				 (NEGATE 0 ("<sëmurë>") OR ("<përballë>"))
-				 (-1 ("kam"i) OR ("jam"i));
-SELECT (ADV) IF (0 ("<sëmurë>"))
-				(-1 ("kam"i) OR ("jam"i));
-REMOVE (sbjv) IF (0 ("<përballë>"))
-				 (-1 ("kam"i) OR ("jam"i));
+				  (NEGATE -2 ("<dhe>"i));
+REMOVE (CLIT_PRO) IF (0 (V imp sg))	
+						(-1 (PR));
+REMOVE (imp) IF (0 (V imp sg))	
+				(-1 (PR));
+		
+# Imperative: no imperatives after negative particles nuk, s' and (të) mos.
+REMOVE (imp) IF (-1 ("<nuk>"i));
+REMOVE (imp) IF (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+				(-2 ("<s>"i));
+REMOVE (imp) IF (-1 Clitics)
+				(-2 ("<nuk>"i));
+REMOVE (imp) IF (-1 Clitics)
+				(-2 ("<['’`´ʹʻʼʽ′’]>"r))
+				(-3 ("<s>"i));
+REMOVE (CLIT_PRO) IF (0 (imp))
+				(-1 ("<i>"i) OR ("<e>"i) OR ("<ia>"i))
+				(NEGATE -2 ("<mos>"i));
+REMOVE (imp) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<ia>"i))
+				(NEGATE -2 ("<mos>"i));
+SELECT (imp 2 sg) IF (-1 ("<u>"i))
+							(-2 ("<mos>"i))
+							(NEGATE -3 ("<të>"i));
+SELECT (imp 2 sg) IF (0 (V imp 2 sg) - (V pres 2 sg))
+							(-1 ("<mos>"i))
+							(NEGATE -2 ("<të>"i));
+REMOVE (CLIT_PRO) IF (0 (imp))
+							(-1 ("<mos>"i))
+							(-2 ("<të>"i));
+REMOVE (imp) IF (0 (V imp) - (V ipf))
+					 (-1 ("<mos>"i))
+					 (-2 ("<të>"i));
 
-# Aorist. Select "vt, vi", not "med" in aorist when there is no reflexive particle "u"; remove "act" after definitely reflexive "u"; remove aorist after present. Upd 04.01.2026
+# Aorist: vt, vi, not med in aorist if there is no reflexive particle u; no aorist after pres and ipf.
 REMOVE (med) IF (0 (V aor))
 				(NEGATE -1 ("<u>"i) OR ("<iu>"i) OR ("<ju>"i));
 REMOVE (aor pass 3 sg) IF (NEGATE -1 ("<u>"i) OR ("<iu>"i));
-REMOVE (aor) IF (-1 (V pres));
+REMOVE (aor) IF (-1 (V pres) OR (ptcp))
+					(NEGATE -1 (A) OR (NOUN));
 REMOVE (aor) IF (1 (V ipf))
 					 (NEGATE 1 (NOUN));
+			  
+# Analytical perfect: participles, not adjectives.
+SELECT (ptcp) IF (0 (ptcp) - (A))
+				 (NEGATE 0 ("<sëmurë>") OR ("<përballë>") OR (NOUN))
+				 (-1 ("kam"i) OR ("jam"i));
 				 
-# Analytical construction "për të + participle" (select "participle", not "adjective" or "noun"). Upd 18.05.2025
+# Analytical construction "për të + participle" (select ptcp, not A or NOUN).
 SELECT (ptcp) IF (-1 ("<ta>"i))
 				 (-2 ("<për>"i));
 SELECT (ptcp) IF (-1 Clitics OR ("<mos>"i))
@@ -336,7 +470,7 @@ REMOVE (A) IF (-1 ("<të>"i))
 REMOVE (cont) IF (-1 ("<të>"i))
 				 (-2 ("<për>"i));
 
-# Analytical constructions "duke + participle" and "pa + participle" (select "participle", not "adjective" or "noun"). Upd 02.01.2026
+# Analytical constructions "duke + participle" and "pa + participle" (select ptcp, not A or NOUN).
 SELECT (ptcp) IF (-1 ("<duke>"i) OR ("<tue>"i));
 REMOVE (A) IF (0 (A) - (ptcp))
 			  	  (-1 ("<pa>"i));
@@ -358,7 +492,7 @@ SELECT (ptcp) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<u>"i))
 				 (-2 ("<na>"i))
 				 (-3 ("<duke>"i) OR ("<tue>"i) OR ("<pa>"i));
 
-# Analytical constructions "duke mos + participle" and "pa mos + participle" (select "participle", not "adjective" or "noun").
+# Analytical constructions "duke mos + participle" and "pa mos + participle" (select ptcp, not A or NOUN).
 SELECT (ptcp) IF (-1 ("<mos>"i))
 				 (-2 ("<duke>"i) OR ("<tue>"i) OR ("<pa>"i));
 SELECT (ptcp) IF (-1 Clitics)
@@ -369,67 +503,15 @@ SELECT (ptcp) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<u>"i))
 				 (-3 ("<mos>"i))
 				 (-4 ("<duke>"i) OR ("<tue>"i) OR ("<pa>"i));
 
-# Analytical construction "duhet + participle" (select "participle", not "adjective"). 03.01.2026
+# Analytical construction "duhet + participle" (select ptcp, not A).
 SELECT (ptcp) IF (0 (ptcp) - (A))
 				 (NEGATE 0 ("<sëmurë>") OR ("<përballë>"))
 				 (-1 ("duhem"i pres) OR ("duhem"i ipf));
-				 
-# Optative vs. Gheg participle (dashtë, etc.).
-REMOVE (V opt pres act 3 sg) IF (-1 ("kam") OR ("jam") OR ("<me>"i) OR ("<tue>"i));
-REMOVE (V opt pres act 3 sg) IF (-2 ("<me>"i));
-REMOVE (V opt pres act 3 sg) IF (-1 ("<u>"i))
-								(-3 ("<me>"i));
 
-# Optative vs. adjective (ultë, shkathtë, flaktë, etc.).
-REMOVE (V opt pres act 3 sg) IF (-1 ("<së>"i));
-REMOVE (V opt pres act 3 sg) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
-										 (-2 ("jam") OR ("<mund>"i) OR ("<do>"i) OR ("<më>"i) OR ("<tepër>"i) OR ("<shumë>"i) OR ("<mjaft>"i) OR ("<tejet>"i) OR ("<fare>"i) OR ("<sa>"i) OR ("<çdo>"i));
-REMOVE (V opt pres act 3 sg) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
-										 (-3 ("jam"));
-								
-# Alb patë, vratë, leshtë cannot be the optative of kam, vras, leshem.
-REMOVE (V vt opt pres act 3 sg) IF (0 ("<patë>"i) OR ("<vratë>"i));
-REMOVE (V opt pres med act 3 sg) IF (0 ("<leshtë>"i));
+# Words used immediately after (pro)nouns and articles are not Gheg participles.
+REMOVE (ptcp Gheg) IF (-1 (NOUN) OR (PRO) OR (ART));
 
-# Medial verbs do not have analytical perfect with "kam" (select "vt vi" participle).
-REMOVE (med) IF (0 (ptcp))
-				(-1 ("kam"));
-				 
-# Alb Gheg infinitive or constructions of the type "me të bërë" vs. verb-sbjv.prs.3sg.
-REMOVE (V sbjv) IF (-1 ("<të>"i) OR ("<t>"i) OR ("<ta>"i))
-				   (-2 ("me"i));
-REMOVE (V sbjv) IF (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				   (-2 ("<t>"i))
-				   (-3 ("me"i));
-
-# Remove imperatives after negative particles nuk, s and select after mos (but not të mos). Upd 03.01.2026
-REMOVE (imp) IF (-1 ("<nuk>"i));
-REMOVE (imp) IF (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				(-2 ("<s>"i));
-REMOVE (imp) IF (-1 Clitics)
-				(-2 ("<nuk>"i));
-REMOVE (imp) IF (-1 Clitics)
-				(-2 ("<['’`´ʹʻʼʽ′’]>"r))
-				(-3 ("<s>"i));
-REMOVE (CLIT_PRO) IF (0 (imp))
-				(-1 ("<i>"i) OR ("<e>"i) OR ("<ia>"i))
-				(NEGATE -2 ("<mos>"i));
-REMOVE (imp) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<ia>"i))
-				(NEGATE -2 ("<mos>"i));
-SELECT (imp 2 sg) IF (-1 ("<u>"i))
-							(-2 ("<mos>"i))
-							(NEGATE -3 ("<të>"i));
-SELECT (imp 2 sg) IF (0 (V imp 2 sg) - (V pres 2 sg))
-							(-1 ("<mos>"i))
-							(NEGATE -2 ("<të>"i));
-REMOVE (CLIT_PRO) IF (0 (imp))
-							(-1 ("<mos>"i))
-							(-2 ("<të>"i));
-REMOVE (imp) IF (0 (V imp) - (V ipf))
-					 (-1 ("<mos>"i))
-					 (-2 ("<të>"i));
-				   
-# Disambiguate 3sg pres Subjunctive and participle in some constructions with pronominal clitics. Upd 18.05.2025
+# Sbjv 3 sg pres vs. ptcp in some constructions with pronominal clitics
 SELECT (V sbjv 3 sg) IF (-1 ("<ta>"i))
 						      (-2 ("<do>"i) OR (V) OR ("<që>"i));
 REMOVE (A) IF (0 (A) - (V))
@@ -448,14 +530,44 @@ SELECT (V sbjv 3 sg) IF (-1 ("<e>"i) OR ("<i>"i))
 						(-2 ("<na>"i))
 						(-3 ("<të>"i))
 						(-4 ("<do>"i) OR (V));
+				 
+# Optative vs. Gheg participle (dashtë, etc.).
+REMOVE (V opt pres act 3 sg) IF (-1 ("kam") OR ("jam") OR ("<me>"i) OR ("<tue>"i));
+REMOVE (V opt pres act 3 sg) IF (-2 ("<me>"i));
+REMOVE (V opt pres act 3 sg) IF (-1 ("<u>"i))
+								(-3 ("<me>"i));
 
-# Disambiguate 3sg pres Subjunctive and nouns in constructions with mos. 02.01.2026
-SELECT (V) IF (0 (V sbjv) OR (NOUN))
-				  (-1 ("<mos>"i))
-				  (-2 ("<të>"i));
-						
-SECTION    # Nouns
-# Nominative after the prepositions "tek" and "nga". Upd 02.01.2026
+# Optative vs. adjective (ultë, shkathtë, flaktë, etc.).
+REMOVE (V opt pres act 3 sg) IF (-1 ("<së>"i));
+REMOVE (V opt pres act 3 sg) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
+										 (-2 ("jam") OR ("<mund>"i) OR ("<do>"i) OR ("<më>"i) OR ("<tepër>"i) OR ("<shumë>"i) OR ("<mjaft>"i) OR ("<tejet>"i) OR ("<fare>"i) OR ("<sa>"i) OR ("<çdo>"i));
+REMOVE (V opt pres act 3 sg) IF (-1 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
+										 (-3 ("jam"));
+								
+# Alb patë, vratë, leshtë cannot be the optative of kam, vras, leshem.
+REMOVE (V vt opt pres act 3 sg) IF (0 ("<patë>"i) OR ("<vratë>"i));
+REMOVE (V opt pres med act 3 sg) IF (0 ("<leshtë>"i));
+
+# Alb Gheg infinitive or constructions of the type me të bërë vs. verb-sbjv.prs.3sg.
+REMOVE (V sbjv) IF (-1 ("<të>"i) OR ("<t>"i) OR ("<ta>"i))
+				   (-2 ("me"i));
+REMOVE (V sbjv) IF (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+				   (-2 ("<t>"i))
+				   (-3 ("me"i));
+
+# Medial verbs do not have analytical perfect with kam (select vt vi participle).
+REMOVE (med) IF (0 (ptcp))
+				(-1 ("kam"));
+	
+# Duhet in modal usage is a medial verb.
+SELECT (med) IF (0 ("<duhet>"i))
+					(1 (ptcp) OR ("<ta>"i) OR ("<t>"i));
+SELECT (med) IF (0 ("<duhet>"i))
+					(1 ("<të>"i))
+					(2 (V 1) OR (V 2) OR (V 3));
+
+SECTION    # Nouns and numerals
+# Nominative after the prepositions tek and nga.
 SELECT (nom def) IF (0 (NOUN))
 					(NEGATE 0 (NUM))
 					(-1 ("<tek>"i) OR ("<te>"i) OR ("<nga>"i));
@@ -474,66 +586,80 @@ REMOVE (nom) IF (0 (NUM))
 REMOVE (acc) IF (0 (NUM))
 				(-1 ("<tek>"i) OR ("<te>"i) OR ("<nga>"i));
 					
-# Noun in nominative after "jam" and "bëhem". 03.01.2026
+# Nominative after auxiliary jam 'be'.
 REMOVE (acc) IF (0 (NOUN))
-					 (-1 ("jam"i pres) OR ("jam"i ipf));
+					(-1 ("jam"i pres) OR ("jam"i ipf));
 REMOVE (gen_dat) IF (0 (NOUN))
 						 (-1 ("jam"i pres) OR ("jam"i ipf));
 REMOVE (abl indef) IF (0 (NOUN))
-						 	 (-1 ("jam"i pres) OR ("jam"i ipf));
-SELECT (nom sg) IF (0 (ART))
-						 (-1 (NOUN nom sg))
-						 (-2 ("jam"i pres) OR ("jam"i ipf));
-REMOVE (indef) IF (0 (A))
-						(-1 (ART))
-						(-2 (NOUN nom sg))
-						(-3 ("jam"i pres) OR ("jam"i ipf));
-REMOVE (pl) IF (0 (A))
-					(-1 (ART sg))
-					(-2 (NOUN nom sg))
-					(-3 ("jam"i pres) OR ("jam"i ipf));
-SELECT (nom sg) IF (0 (NOUN))
-						 (-1 ("<një>"i))
-						 (-2 ("jam"i pres) OR ("jam"i ipf));
-SELECT (nom sg) IF (0 (ART))
-						 (-1 (NOUN nom sg))
-						 (-2 ("<një>"i))
-						 (-3 ("jam"i pres) OR ("jam"i ipf));
+						 	(-1 ("jam"i pres) OR ("jam"i ipf));
+#REMOVE (indef) IF (0 (A))
+#						(-1 (ART))
+#						(-2 (NOUN nom sg))
+#						(-3 ("jam"i pres) OR ("jam"i ipf));
+SELECT (nom sg indef) IF (0 (NOUN))
+						 		(-1 ("<një>"i))
+						 		(-2 ("jam"i pres) OR ("jam"i ipf));
 SELECT (nom) IF (0 (NOUN pl))
-					 (-1  ("jam"i pres pl) OR ("jam"i ipf pl));
-REMOVE (acc) IF (0 (NOUN) - (A))
-					 (-1 ("bëj"i pass));
-REMOVE (acc) IF (0 (NOUN) - (A))
-					 (-1 ("bëj"i ptcp))
-					 (-2 ("jam"i));
+					(-1  ("jam"i pres pl) OR ("jam"i ipf pl));
 
-# Noun in nominative in the beginning of the sentence. 02.01.2026
+# Nominative after bëhem 'become'.
+REMOVE (acc) IF (0 (NOUN) - (A))
+					(-1 ("bëj"i pass));
+REMOVE (acc) IF (0 (NOUN) - (A))
+					(-1 ("bëj"i ptcp))
+					(-2 ("jam"i));
+
+# Nominative in the beginning of the clause.
 SELECT (nom sg indef) IF (0 (NOUN m sg) OR (NOUN mf sg))
-						   (-1 (".") OR ("?") OR ("!") OR (",") | BOS)
+						   (-1 BOSPunct)
 							(1 ("<do>"i))
 							(2 ("<të>"i))
 							(3 ("<thotë>"i));
+REMOVE (gen_dat sg indef) IF (0 (NOUN m sg) OR (NOUN mf sg))
+						(-1 BOSPunct);
+REMOVE (abl sg indef) IF (0 (NOUN m sg) OR (NOUN mf sg))
+						(-1 BOSPunct);
 REMOVE (sg indef) IF (0 (NOUN m sg) OR (NOUN mf sg))
-						   (-1 (".") OR ("?") OR ("!") OR (",") | BOS);
-REMOVE (sg indef) IF (0 (NOUN m sg) OR (NOUN mf sg))
-						   (-1 ("<që>"i) OR ("<se>"i) OR ("<por>"i));
+						(-1 ("<që>"i) OR ("<se>"i) OR ("<por>"i));
 REMOVE (pl indef) IF (0 (NOUN f sg def))
-							(1 ("<e>"i) OR ("<tjetër>"i))
-						   (-1 (".") OR ("?") OR ("!") OR (",") | BOS);
+						(1 ("<e>"i) OR ("<tjetër>"i))
+						(-1 BOSPunct);
 
-# Accusative after the prepositions "me", "nëpër", "në" et al. Upd 01.01.2026
+# Accusative of nouns (and not numerals) after the prepositions me, nëpër, në et al.
+REMOVE (acc) IF (0 (NUM))
+				(-1 ("<me>"i) OR ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i))
+				(1 (NOUN) OR (ART));
+REMOVE (nom) IF (0 (NUM))
+				(-1 ("<me>"i) OR ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i))
+				(1 (NOUN) OR (ART));
 SELECT (acc) IF (0 (NOUN) OR (PRO) OR (ART))
-				(NEGATE 0 (NUM) OR ("<gjithë>"i) OR ("<tërë>"i))
+				(NEGATE 0 ("<gjithë>"i) OR ("<tërë>"i))
 				(-1 ("<me>"i) OR ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i));
 SELECT (acc) IF (0 (NOUN))
 				(-1 ("<një>"i))
 				(-2 ("<me>"i) OR ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i));
-REMOVE (acc) IF (0 (NUM))
-				(-1 ("<me>"i) OR ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i));
-REMOVE (nom) IF (0 (NUM))
-				(-1 ("<me>"i) OR ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i));
-					
-# Ablative and accusative after the preposition "për". Upd 18.05.2025
+
+# Nominative / accusative of indefinite singular nouns.			
+SELECT (nom sg) IF (0 (NOUN sg indef))
+				   (-1 ("<një>"i))
+				   (-2 (PR with_nom));
+SELECT (acc sg) IF (0 (NOUN sg indef))
+				   (-1 ("<një>"i))
+				   (-2 (PR with_acc));
+SELECT (nom sg) IF (0 (NOUN sg indef))
+				   (-1 ("<tjetër>"i))
+				   (-2 ("<një>"i))
+				   (-3 (PR with_nom));
+REMOVE (nom pl) IF (0 (NOUN))
+						 (-1 ("<i>"i))
+						 (NEGATE 1 (NOUN gen_dat));
+REMOVE (acc) IF (0 (NOUN indef))
+						 (-1 ("<i>"i));
+REMOVE (acc) IF (0 Weekdays)
+				   (-1 ("<e>"i));
+
+# Ablative and accusative after the preposition për.
 REMOVE (nom) IF (0 (NOUN) OR (PRO) OR (ART) OR (NUM))
 				(-1 ("<për>"i));
 REMOVE (gen_dat) IF (0 (NOUN) OR (PRO) OR (ART))
@@ -542,8 +668,10 @@ REMOVE (abl) IF (0 (NOUN pl acc def) - (NOUN sg abl def))
 				(-1 ("<për>"i));
 REMOVE (V) IF (-1 ("<për>"i));
 				
-# Ablative after prepositions. Upd 02.01.2026.
-SELECT (abl) IF (0 (NOUN) OR (PRO) OR (ART))
+# Ablative after prepositions.
+REMOVE (nom) IF (0 (NOUN) OR (PRO) OR (ART))
+				(-1 ("<sipas>"i) OR ("<prej>"i) OR ("<përtej>"i) OR ("<tej>"i) OR ("<ndërmjet>"i) OR ("<gjatë>"i) OR ("<rreth>"i));
+REMOVE (gen_dat) IF (0 (NOUN) OR (PRO) OR (ART))
 				(-1 ("<sipas>"i) OR ("<prej>"i) OR ("<përtej>"i) OR ("<tej>"i) OR ("<ndërmjet>"i) OR ("<gjatë>"i) OR ("<rreth>"i));
 SELECT (abl) IF (0 (NOUN pl) OR (NOUN sg def) OR (PRO) OR (ART))
 				(-1 ("<poshtë>"i));
@@ -552,33 +680,31 @@ SELECT (abl) IF (0 (NOUN f sg def) OR (A f sg def))
 				(-2 (PR with_abl));
 SELECT (abl) IF (0 (NOUN sg indef) OR (A sg indef))
 				(-1 ("<së>"i))
-				(-2 ("<për>"i));						
+				(-2 ("<për>"i));	
+REMOVE (abl) IF (0 (NOUN pl acc indef) - (NOUN sg abl indef))
+				(-1 ("<për>"i));					
 
-# Genitive-dative in genitival phrases. Upd 04.01.2026
-SELECT (NOUN gen_dat) IF (0 (NOUN))
+# Genitive-dative in NPs with nominal modifiers (gen_dat or abl).
+SELECT (NOUN gen_dat) IF (0 (NOUN def))
 						 (NEGATE 0 Weekdays)
 						 (-1 (ART))
 						 (-2 (NOUN))
 						 (NEGATE -2 ("<dhe>"i));
 SELECT (NOUN gen_dat) IF (0 (NOUN))
-						 (-1 ("<një>"i) OR ("ky"i) OR ("<atij>"i) OR ("<asaj>"i) OR ("<atyre>"i))
+						 (-1 ("<një>"i) OR ("ky"i gen_dat) OR ("<atij>"i) OR ("<asaj>"i) OR ("<atyre>"i))
 						 (-2 (ART))
 						 (-3 (NOUN));
 REMOVE (NOUN abl) IF (0 (NOUN))
-						 (-1 ("<e>"i) OR ("<i>"i));
+						 (-1 ("<i>"i));
+REMOVE (NOUN gen_dat sg indef) IF (0 (NOUN))
+						 					(-1 ("<e>"i) OR ("<i>"i));
+REMOVE (NOUN gen_dat sg indef) IF (0 (NOUN))
+						 					(-1 (NOUN sg indef));
+REMOVE (NOUN gen_dat sg indef) IF (0 (NOUN))
+						 					(-1 (ptcp))
+											(-2 (V));
 
-# Genitive-dative in some constructions with clitic doubling. 01.01.2026
-SELECT (gen_dat) IF (0 (NOUN pl gen_dat))
-				 (1 ("<u>"i))
-				 (2 (V))
-				 (NEGATE -1 (prep with_abl) OR (ART));
-SELECT (gen_dat) IF (0 (NOUN pl gen_dat))
-				 (1 ("<nuk>"i))
-				 (2 ("<u>"i))
-				 (3 (V))
-				 (NEGATE -1 (prep with_abl) OR (ART));
-
-# Articulated genitive nouns, nonarticulated genitive definite nouns, and adjectives are usually used immediately after article së. Remove other analyses. 02.01.2026
+# Genitive-dative immediately after article së.
 REMOVE (ptcp) IF (-1 ("<së>"i));
 REMOVE (nom) IF (-1 ("<së>"i));
 REMOVE (acc) IF (-1 ("<së>"i));
@@ -591,110 +717,182 @@ REMOVE (abl) IF (0 (NOUN gen_dat def))
 					 (-1 ("<të>"i))
 				    (-2 (A) OR Poss);
 
-# Words immediately after një are nouns, not verbs.
-REMOVE (V) IF  (0 (V) - (NOUN))
-			   (-1 ("<një>"i));
+# Genitive-dative in constructions with clitic doubled indirect object.
+SELECT (gen_dat) IF (0 (NOUN pl gen_dat))
+				 (1 ("<u>"i))
+				 (2 (V 1) OR (V 2) OR (V 3))
+				 (NEGATE -1 (prep with_abl) OR (ART));
+SELECT (gen_dat) IF (0 (NOUN pl gen_dat))
+				 (1 ("<nuk>"i))
+				 (2 ("<u>"i))
+				 (3 (V 1) OR (V 2) OR (V 3))
+				 (NEGATE -1 (prep with_abl) OR (ART));
+
+# Unmarked case: only pseudopartitive constructions (dy kilogramë sheqer, një gotë ujë).
+REMOVE (unmkd) IF (0 Weekdays);
+REMOVE (unmkd) IF (0 (NOUN))
+					(-1 (ART f) OR (ART m));
+REMOVE (unmkd) IF (0 (NOUN))
+					(-1 BOSPunct);
+REMOVE (unmkd) IF (0 (NOUN) OR (V))
+				   (-1 (NOUN))
+					(NEGATE -2 (NUM));
+REMOVE (unmkd) IF (0 (NOUN))
+				   (-1 (NUM) OR (PRO) OR (PR) OR (V))
+					(NEGATE -1 (NOUN))
+					(NEGATE 1 (NOUN acc sg def) OR (NOUN nom sg def) OR (NOUN gen_dat sg def));
+SELECT (NOUN unmkd) IF (0 (NOUN sg))
+					   (-1 ("vetëm"i sg) OR ("njëjtë"i sg) OR ("ashtuquajtur"i sg))
+					   (-2 (ART));
 				
-# Nouns immediately after një are singular, not plural.
+# Nouns immediately after një 'one, a' are singular, not plural.
 REMOVE (pl) IF (0 (NOUN))
 					(-1 ("<një>"i));
 
-# Declinable words immediately after "kam" and "jam" are nouns, not other POS. 01.01.2025
-SELECT (NOUN nom pl def) IF (0 (NOUN def) - (A def))
-					             (-1 ("<janë>"i) OR ("<ishin>"i));
-REMOVE (V) IF (0 (NOUN) - (V))
-				  (NEGATE 0 (ptcp))
-				  (-1 ("kam"i));
+# Nouns after çdo 'every' are singular, not plural.
+REMOVE (pl) IF (0 (NOUN))
+			  (-1 ("<çdo>"i));
 
-# Nouns immediately after "ka" are in accusative indefinite. 02.01.2025
+# Nouns immediately after kam are indefinite accusative.
 REMOVE (NOUN nom indef) IF (0 (NOUN))
-					            (-1 ("kam"i));
+					          (-1 ("kam"i));
 REMOVE (NOUN nom indef) IF (0 (NOUN))
-					           	(-1 ("<shumë>"i) OR ("<pak>"i) OR ("<disa>"i))
-									(-2 ("kam"i));
+					         (-1 ("<shumë>"i) OR ("<pak>"i) OR ("<disa>"i))
+								(-2 ("kam"i));
 				
-# Nouns and adjectives immediately after numerals are not adverbs or participles. They are plural, not singular. Upd 24.12.2025
+# Nouns and adjectives immediately after numerals are plural.
 REMOVE (sg) IF (0 (NOUN))
-			   (NEGATE 0 ("<dhe>"i))
 			   (-1 (NUM))
 			   (NEGATE -1 ("<një>"i));
 REMOVE (sg) IF (0 (A))
 			   (-1 ("<të>"i))
 			   (-2 (NUM))
-			   (NEGATE -1 ("<një>"i));
-REMOVE (ptcp) IF (0 (A) - (ptcp))
-			   (-1 ("<të>"i))
-			   (-2 (NUM));
-SELECT (indef) IF (0 (A))
-			   (-1 ("<të>"i))
-			   (-2 (NUM));
-REMOVE (ADV) IF (0 (NOUN) - (ADV))
-				(-1 (NUM));
-				
-# Unmarked case: only pseudopartitive constructions (dy kilogramë sheqer, një gotë ujë). Upd. 01.01.2026
-REMOVE (unmkd) IF (0 (NOUN))
-				      (-1 (NUM) or (PRO) or (PR));			
-REMOVE (unmkd) IF (0 (NOUN))
-				      (-1 (V));	
-REMOVE (unmkd) IF (0 Weekdays);
-REMOVE (unmkd) IF (-1 (ART f) OR (ART m));
+			   (NEGATE -2 ("<një>"i));
 
-# Disambiguation of articulated nouns after "në". Upd 14.05.2025
+# Articulated nouns after në.
 SELECT (NOUN acc) IF (-1 ("<të>"i))
 					 (-2 ("<në>"i))
 					 (NEGATE 1 (NOUN unmkd));
 
-# Number and case of nouns after demonstratives. 02.01.2026
+# Number and case of nouns after demonstratives.
 REMOVE (NOUN pl) IF (-1 ("ai"i sg) OR ("ky"i sg))
 							(NEGATE -1 ("<të>"i));
 SELECT (nom) IF (-1 ("<ajo>"i) OR ("<kjo>"i));
 SELECT (acc) IF (-1 ("<atë>"i) OR ("<këtë>"i));
 SELECT (PRO sg 3) IF (1 (NOUN sg indef))
 							(NEGATE 0 ("<të>"i));
+
+# Forms of numerals linked with e.
+REMOVE (f) IF (0 (NUM))
+				(1 ("<e>"i))
+				(2 (NUM));
+REMOVE (m) IF (0 (NUM))
+				(1 ("<e>"i))
+				(2 (NUM));
+REMOVE (acc) IF (0 (NUM))
+				(1 ("<e>"i))
+				(2 (NUM));
+REMOVE (nom) IF (0 (NUM))
+				(1 ("<e>"i))
+				(2 (NUM));
+
+# Alb me/në të vërtet(ë): vërtet(ë) is an accusative noun
+SELECT (NOUN sg acc indef) IF (0 ("<vërtetë>"i) OR ("<vërtet>"i))
+							  (-1 ("<të>"i))
+					        (-2 ("<me>"i) or ("<në>"i));
+SELECT (ART f sg acc dist) IF (0 ("<të>"i))
+							  (1 ("<vërtetë>"i) OR ("<vërtet>"i))
+					        (-1 ("<me>"i) or ("<në>"i));
 				 
 SECTION    # Adjectives
-# Most adjectives can also work as adverbs. If an adjective has an article, it is not an adverb.
-SELECT (ADV) IF (0 ("<paku>"i) OR ("<shumti>"i) OR ("<pari>"i) OR ("<dyti>"i) OR ("<treti>"i) OR ("<katërti>"i) OR ("<fundi>"i) OR ("<fundmi>"i) OR ("<shpejti>"i))
-                (-1 ("<së>"i));
-REMOVE (ADV) IF (0 (A))
-                (-1 (ART));
-
-# Constructions like së bëri with nouns or adjectives.
+# Ablative in constructions like së bëri with nouns or adjectives.
 SELECT (abl) IF (0 (A sg indef) - (NOUN sg indef) OR (A sg indef))
-				(-1 ("<së>"i))
-				(-2 Verbs);
-					   
-# Countable words used after quantifiers are nouns, not unarticulated adjectives.
-REMOVE (A) IF (0 (A) - (NOUN))
-			  (-1 (NUM) OR ("<disa>"i) OR ("<ca>"i));
+					(-1 ("<së>"i))
+					(-2 Verbs);
 
-# Articulated adjectives do not have case and definiteness in predicates and are not participles (jam e mirë). Upd 03.01.2026
+# Definite and indefinite adjectives are used only before indefinite plural or unmarked singular nouns.
+SELECT (A m sg nom def) IF (0 ("<vetmi>"i) OR ("<njëjti>"i) OR ("<ashtuquajturi>"i))
+						   	(-1 ("<i>"i));
+REMOVE (A def) IF (0 (A))
+               	(NEGATE 1 (NOUN sg unmkd) OR (NOUN pl nom indef));
 REMOVE (A indef) IF (0 (A))
-				  	    (-1 (ART))
-				  		 (-2 ("jam"i));
-REMOVE (A indef) IF (0 (A))
-						 (-1 (ART))
-						 (-2 ("<më>"i) OR ("<ma>"i) OR ("<shumë>"i) OR ("<tepër>"i))
-				   		 (-3 ("jam"i));
+               	(NEGATE 1 (NOUN sg unmkd) OR (NOUN pl nom indef));
+
+# Articulated adjectives in predicative constructions with jam.
+#REMOVE (A indef) IF (0 (A))
+#				  	    (-1 (ART))
+#				  		 (-2 ("jam"i));
+#REMOVE (A def) IF (0 (A))
+#				  	  (-1 (ART))
+#				  	  (-2 ("jam"i));
+#REMOVE (A indef) IF (0 (A))
+#						 (-1 (ART))
+#						 (-2 ("<më>"i) OR ("<ma>"i) OR ("<shumë>"i) OR ("<tepër>"i))
+#				   		 (-3 ("jam"i));
 REMOVE (ptcp) IF (-1 (ART))
-				 	 (-2 ("jam"i));
+				 	(-2 ("jam"i));
 REMOVE (ptcp) IF (-1 (ART))
-				 	 (-2 ("<më>"i) OR ("<ma>"i) OR ("<shumë>"i) OR ("<tepër>"i))
-				 	 (-3 ("jam"i));
-SELECT (f sg) IF 	(0 (A))
-						(-1 ("<e>"i))
-				   		(-2 ("jam"i pres sg) OR ("jam"i ipf sg));
-SELECT (m sg) IF 	(0 (A))
-						(-1 ("<i>"i))
-				   		(-2 ("jam"i pres sg) OR ("jam"i ipf sg));
+				 	(-2 ("<më>"i) OR ("<ma>"i) OR ("<shumë>"i) OR ("<tepër>"i))
+				 	(-3 ("jam"i));
+REMOVE (pl) IF (0 (A))
+					(-1 (ART sg))
+					(-2 (NOUN nom sg))
+					(-3 ("jam"i pres) OR ("jam"i ipf));
 SELECT (pl) IF 	(0 (A))
-					(-1 ("<të>"i))
-				   	(-2 ("jam"i pres pl) OR ("jam"i ipf pl));
+				(-1 ("<të>"i))
+				(-2 ("jam"i pres pl) OR ("jam"i ipf pl));
+SELECT (f sg) IF (0 (A))
+					(-1 ("<e>"i))
+				   	(-2 ("jam"i pres sg) OR ("jam"i ipf sg));
+SELECT (m sg) IF (0 (A))
+					(-1 ("<i>"i))
+				   	(-2 ("jam"i pres sg) OR ("jam"i ipf sg));
 REMOVE (acc) IF (0 (A) - (NOUN))
 					(-1 ("<e>"i))
 				   	(-2 ("jam"i pres sg) OR ("jam"i ipf sg));
 
-# Articulated adjective "i vet". 03.01.2026
+# Articulated adjectives with më and një.
+REMOVE (f) IF (0 (A))
+				 (-1 ("<i>"i))
+				 (-2 ("<më>"i) OR ("<një>"i));
+REMOVE (pl) IF (0 (A))
+				 (-1 ("<i>"i))
+				 (-2 ("<më>"i) OR ("<një>"i));
+REMOVE (acc) IF (0 (A))
+				  (-1 ("<i>"i))
+				  (-2 ("<më>"i) OR ("<një>"i));
+REMOVE (unmkd) IF (0 (A))
+				    (-1 ("<i>"i))
+				    (-2 ("<më>"i) OR ("<një>"i));
+# A vs. other POS: adjectives in constructions with me.
+#REMOVE (A sg indef) IF (-1 ("<e>"i) OR ("<i>"i))
+#					   (-2 ("<më>"i));
+#REMOVE (A indef) IF (-1 ("<e>"i) OR ("<i>"i))
+#						 (-2 (ADV))
+#					    (-3 ("<më>"i));
+REMOVE (A pl) IF (-1 ("<e>"i) OR ("<i>"i))
+				 	  (-2 ("<më>"i));
+SELECT (A m sg) IF (-1 ("<i>"i))
+					  (-2 (ADV))
+					  (-3 ("<më>"i));
+SELECT (A f sg) IF (-1 ("<e>"i))
+					  (-2 (ADV))
+					  (-3 ("<më>"i));
+
+# Articulated adjectives in some adjectival phrases.
+#REMOVE (A indef) IF (0 (A))
+#				  		(-1 (ART acc cont))
+#				  		(-2 (NOUN acc def));
+#REMOVE (A indef) IF (0 (A))
+#				  		(-1 ("<të>"i))
+#				  		(-2 (NOUN gen_dat pl));
+SELECT (f) IF (0 (A))
+				 (-1 (ART f sg acc cont))
+				 (-2 (NOUN f sg acc def));
+SELECT (A sg f) IF (-1 ("<e>"i)) 
+						(-2 (NOUN f acc sg def));
+
+# Articulated reflexive possessive adjective i vet.
 SELECT (f sg) IF  (0 ("<vet>"i))
 						(-1 ("<e>"i));
 SELECT (m sg) IF 	(0 ("<vet>"i))
@@ -702,65 +900,403 @@ SELECT (m sg) IF 	(0 ("<vet>"i))
 SELECT (pl) IF 	(0 ("<vet>"i))
 					(-1 ("<të>"i));
 
-# Articulated adjectives with më and një. 25.12.2025
-REMOVE (f) IF (0 (A))
-				  (-1 ("<i>"i))
-				  (-2 ("<më>"i) OR ("<një>"i));
-REMOVE (pl) IF (0 (A))
-				   (-1 ("<i>"i))
-				   (-2 ("<më>"i) OR ("<një>"i));
-REMOVE (acc) IF (0 (A))
-				    (-1 ("<i>"i))
-				    (-2 ("<më>"i) OR ("<një>"i));
-REMOVE (unmkd) IF (0 (A))
-				      (-1 ("<i>"i))
-				      (-2 ("<më>"i) OR ("<një>"i));
-SELECT (ART) IF (0 ("<i>"i))
-				    (1 (A))
-				    (-1 ("<më>"i) OR ("<një>"i));
+SECTION    # Pronouns
+# Forms ta and të are personal pronouns only after prepositions.
+REMOVE (PRO) IF (0 ("<të>"i) OR ("<ta>"i))
+				   (NEGATE -1 (PR));
+SELECT (PRO) IF (0 ("<ta>"i))
+					(-1 ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i) OR ("<për>"i))
+					(NEGATE 1 (ptcp));
 
-# Articulated adjectives in adjectival phrases. 04.01.2026
-REMOVE (A indef) IF (0 (A))
-				  		(-1 (ART acc cont))
-				  		(-2 (NOUN acc def));
-REMOVE (A indef) IF (0 (A))
-				  		(-1 ("<të>"i))
-				  		(-2 (NOUN gen_dat pl));
-SELECT (f) IF (0 (A))
-				  (-1 (ART f sg acc cont))
-				  (-2 (NOUN f sg acc def));
+# Pronouns tij, saj, tyre are possessive after articles and personal after prepositions.
+REMOVE (abl) IF (0 ("<tij>"i) OR ("<saj>"i) OR ("<tyre>"i))
+				  (-1 (ART));
+SELECT (abl) IF (0 ("<tij>"i) OR ("<saj>"i) OR ("<tyre>"i))
+				  (-1 (PR with_abl));
 
-# Disambiguation of prepositional adjectives i vetëm, i njëjtë.
-# Noun is "unmkd" if the adjective is in preposition.
-SELECT (A m sg nom def) IF (0 ("<vetmi>"i) OR ("<njëjti>"i) OR ("<ashtuquajturi>"i))
-						   (-1 ("<i>"i));
-SELECT (NOUN unmkd) IF (0 (NOUN))
-					   (-1 ("vetëm"i) OR ("njëjtë"i) OR ("ashtuquajtur"i))
-					   (-2 (ART));
-			  
+# Forms of ai are demonstratives before që.
+REMOVE (PRO 3) IF (0 ("ai"i) OR ("ajo"i) OR ("ata"i) OR ("ato"i))
+ 					(1 ("<që>"i));
+
+# Unarticulated gjithë and tërë do not have inflection.
+REMOVE (m) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
+			  (NEGATE -1 (ART));
+REMOVE (f) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
+			  (NEGATE -1 (ART));
+
+# Articulated gjithë and tërë do not have (in)definite forms before definite nouns.
+REMOVE (indef) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
+			  		(-1 ("<të>"i))
+					(1 (NOUN pl def));
+SELECT (pl) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
+			  		(-1 ("<të>"i))
+					(1 (NOUN pl def));
+				  
+# Gender of demonstratives depends on the next noun.
+SELECT (m) IF (0 ("<këtë>"i) OR ("<atë>"i))
+			  (1 (NOUN sg m) OR (NOUN sg mf));
+SELECT (m) IF (0 ("<këtyre>"i) OR ("<atyre>"i))
+			  (1 (NOUN pl m));
+SELECT (f) IF (0 ("<këtë>"i) OR ("<atë>"i))
+			  (1 (NOUN sg f));
+SELECT (f) IF (0 ("<këtyre>"i) OR ("<atyre>"i))
+			  (1 (NOUN pl f) OR (NOUN pl mf));
+
+# Gender of the form tjetër depends of the previous noun.
+SELECT (m) IF (0 ("<tjetër>"i))
+				  (-1 (NOUN m sg));
+SELECT (f) IF (0 ("<tjetër>"i))
+				  (-1 (NOUN f sg));
+
+# (In)definite forms of pronouns like tjetër are possible when they are used without modified nouns.
+REMOVE (indef) IF (0 ("<tjerë>"i) OR ("<tjera>"i))
+					 	(-1 ("<të>"i) OR ("<e>"i))
+						(-2 (NOUN pl));
+REMOVE (indef) IF (0 ("<tjetër>"i))
+						(-1 (NOUN sg));
+
+# Case of possessives depends of the previous noun.
+SELECT (acc) IF (0 Poss)
+				  	 (-1 (NOUN acc sg def));
+SELECT (nom) IF (0 Poss)
+				  	 (-1 (NOUN nom sg def));
+REMOVE (acc) IF (0 Poss)
+				  	 (-1 (NOUN gen_dat sg def));
+REMOVE (nom) IF (0 Poss)
+				  	 (-1 (NOUN gen_dat sg def));
+
+SECTION    # Unchangeable POS
+# Alb a: can be a particle only in the beginning of the clause.
+REMOVE (PART) IF (0 ("<a>"i))
+			     	(NEGATE -1 BOSPunct);
+
+# Alb e: can be an interjection only in the beginning of the clause.
+REMOVE (INTJ) IF (0 ("<e>"i))
+			     	(NEGATE -1 BOSPunct);
+
+# Alb e: conjunction, not an article between numerals.
+SELECT (CONJ) IF (0 ("<e>"i))
+				(-1 (NUM))
+				(1 (NUM));
+
+# Alb më: particle before adverbs and articles.
+SELECT (PART) IF (0 ("<më>"i))
+				   (1 (ADV));
+SELECT (PART) IF (0 ("<më>"i))
+				 (1 ("<e>"i) OR ("<i>"i) OR ("<të>"i) OR ("<së>"i));
+
+# Alb na: not an interjection in analytical constructions and with sbjv 2 sg.
+SELECT (INTJ) IF (0 ("<na>"i))
+			    (1 BOSPunct);
+REMOVE (INTJ) IF (0 ("<na>"i))
+				 (-1 ("<të>"i) OR ("<t>"i))
+				 (1 (V));
+REMOVE (INTJ) IF (0 ("<na>"i))
+				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+				 (-2 ("<t>"i))
+				 (1 (V));
+
+# Alb në qoftë se.
+SELECT (CONJ) IF (0 ("<në>"i))
+				(1 ("<qoftë>"i))
+				(2 ("<se>"i));
+SELECT (CONJ) IF (0 ("<qoftë>"i))
+				(-1 ("<në>"i))
+				(1 ("<se>"i));
+SELECT (CONJ) IF (0 ("<se>"i))
+				(-1 ("<qoftë>"i))
+				(-2 ("<në>"i));
+
+# Alb në: preposition immediately before the (pro)noun and conjucntion immediately before the verb.
+REMOVE (CONJ) IF (0 ("<në>"i))
+				 (1 (NOUN acc) OR (PRO));
+SELECT (CONJ) IF (0 ("<në>"i))
+				 (1 (V 1) OR (V 2) OR (V 3))
+				 (NEGATE 1 (NOUN));
+
+# Alb nga: conjunction before a finite form of the verb and preposition before a nom def noun or një.
+REMOVE (PR) IF (0 ("<nga>"i))
+			      (1 (V 1) OR (V 2) OR (V 3))
+				 	(NEGATE 1 (NOUN));
+SELECT (PR) IF (0 ("<nga>"i))
+			    (1 (NOUN nom def) OR ("<një>"i));
+
+# Alb një: pronoun in some collocations.
+SELECT (PRO) IF (0 ("<një>"i))
+				(1 (PR))
+				(2 ("<një>"i));
+SELECT (PRO) IF (0 ("<një>"i))
+				(-1 (PR))
+				(-2 ("<një>"i));
+SELECT (PRO) IF (0 ("<një>"i))
+				(1 ("<nga>"i))
+				(2 ("<më>"i));
+
+# Alb po: particle when makes a clause.
+SELECT (PART) IF (0 ("<po>"i))
+				   (1 BOSPunct)
+				   (-1 (".") OR ("?") OR ("!") | BOS);	
+
+# Alb po: conjunction before Subjunctive.
+SELECT (CONJ) IF (0 ("<po>"i))
+						 (1 ("<të>"i) OR ("<ta>"i))
+						 (2 (V));
+SELECT (CONJ) IF (0 ("<po>"i))
+						 (1 ("të"i))
+						 (2 Clitics)
+						 (3 (V));
+
+# Alb që: complementizer vs. particle.
+SELECT (CONJ) IF (0 ("<që>"i))
+				 	(1 ("<të>"i) OR ("<ta>"i) OR ("<t>"i))
+				 	(2 (V)); 
+SELECT (CONJ) IF (0 ("<që>"i))
+				 	(1 (V))
+				 	(NEGATE 1 (NOUN) OR (ADV));
+SELECT (CONJ) IF (0 ("<që>"i))
+				 	(-1 ("ai"i));
+
+# Alb se: complementizer vs. pronoun.
+SELECT (CONJ) IF (0 ("<se>"i))
+				 	(1 Questions);
+
+# Alb u, ua: can be an interjection only in the beginning of the clause.
+REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+			     	(NEGATE -1 BOSPunct);
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+#				 (-2 ("<t>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+#				 (-2 ("<s>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (-1 ("<mos>"i) OR ("<nuk>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (1 (ptcp))
+#				 (-1 ("<duke>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (1 ("<ptcp>"i))
+#				 (-1 ("<të>"i))
+#				 (-2 ("<për>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (1 ("<ptcp>"i))
+#				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+#				 (-2 ("<t>"i))
+#				 (-3 ("<për>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (1 ("<ptcp>"i))
+#				 (-1 ("<pa>"i));
+#REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
+#				 (1 (ptcp Gheg))
+#				 (-1 ("<me>"i));
+
+SECTION    # Pronominal clitics and verbal particles
+# Pronominal clitics occur before finite verbs, participle and other clitics.
+REMOVE (CLIT_PRO) IF (0 ("<të>"i))
+						(NEGATE 1 (V 1) OR (V 2) OR (V 3) OR (ptcp) OR ("<më>"i) OR ("<na>"i));
+REMOVE (CLIT_PRO) IF (0 ("<e>"i) OR ("<i>"i))
+						(NEGATE 1 (V 1) OR (V 2) OR (V 3) OR (ptcp));
+REMOVE (ART) IF (0 ("të"i) OR ("<i>"i) OR ("<e>"i))
+					(1 (V 1) OR (V 2) OR (V 3))
+					(NEGATE 1 (NOUN))
+					(NEGATE 1 (A));
+
+# Pronominal clitics after negative particles s' and nuk.
+SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<e>"i) OR ("<i>"i))
+					 	 (-1 ("<nuk>"i));
+SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<e>"i) OR ("<i>"i))
+					 	 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					 	 (-2 ("<s>"i));
+SELECT (CLIT_PRO dat_2sg) IF (0 ("<ta>"i))
+							 		(-1 ("<nuk>"i));
+SELECT (CLIT_PRO dat_2sg) IF (0 ("<ta>"i))
+							 		(-1 ("<['’`´ʹʻʼʽ′’]>"r))
+							 		(-2 ("<s>"i));
+
+# Pronominal clitics with sbjv 2 sg.
+SELECT (CLIT_PRO) IF (0 Clitics)
+					 (-1 ("<të>"i) OR ("<t>"i))
+					 (1 (V sbjv 2 sg));
+SELECT (CLIT_PRO) IF (0 Clitics)
+					 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					 (-2 ("<t>"i))
+					 (1 (V sbjv 2 sg));
+
+# Pronominal clitics in analytical constructions.
+SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
+					 (NEGATE 0 ("<u>"i))
+				    (1 (ptcp))
+					 (-1 ("<duke>"i));
+SELECT (CLIT_PRO dat_2sg) IF (0 ("<ta>"i))
+							 (1 (ptcp))
+							 (-1 ("<duke>"i));
+SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
+					 (NEGATE 0 ("<u>"i))
+				    (1 ("<ptcp>"i))
+					 (-1 ("<të>"i))
+					 (-2 ("<për>"i));
+SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
+					 (NEGATE 0 ("<u>"i))
+				    (1 ("<ptcp>"i))
+					 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					 (-2 ("<t>"i))
+					 (-3 ("<për>"i));
+SELECT (CLIT_PRO) IF (0 Clitics)
+					 (NEGATE 0 ("<u>"i))
+				    (1 ("<ptcp>"i))
+					 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					 (-2 ("<t>"i) OR ("<m>"i))
+					 (-3 ("<duke>"i));
+SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
+					 (NEGATE 0 ("<u>"i))
+				    (1 ("<ptcp>"i))
+					 (-1 ("<pa>"i))
+					 (NEGATE -2 ("<e>"i));
+SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
+					 (NEGATE 0 ("<të>"i) OR ("<u>"i))
+				    (1 (ptcp Gheg))
+					 (-1 ("<me>"i));
+SELECT (CLIT_PRO) IF (0 ("<të>"i))
+				    (1 (ptcp))
+					 (-1 ("<të>"i))
+					 (-2 ("<për>"i));
+
+# Alb e: not an article before analytical verb forms.
+REMOVE (ART) IF (0 ("<e>"i))
+				(1 ("kam"i))
+				(2 (ptcp));
+
+# Alb i: not an article between verbs and in analytical constructions.
+REMOVE (ART) IF (0 ("<i>"i))
+				(-1 ("<['’`´ʹʻʼʽ′’]>"r))
+				(-2 ("<t>"i));
+SELECT (acc_3pl) IF (0 ("<i>"i))
+					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					(-2 ("<m>"i));
+
+# Alb na: dative vs. accusative clitic
+SELECT (CLIT_PRO dat_1pl) IF (0 ("<na>"i))
+							 (1 ("<i>"i) OR ("<e>"i));
+SELECT (CLIT_PRO acc_3pl) IF (0 ("<i>"i))
+							 (-1 ("<na>"i));
+SELECT (CLIT_PRO acc_3sg) IF (0 ("<e>"i))
+							 (-1 ("<na>"i));
+
+# Alb ta: not a clitic between verbs and a clitic after negative particles.
+SELECT (VB_PART) IF (0 ("<ta>"i))
+					(1 (V))
+					(-1 (V) OR (Questions) OR ("<po>"i) OR ("<do>"i) OR ("<mund>"i));
+SELECT (VB_PART) IF (0 ("<ta>"i))
+				   (-1 ("<për>"i))
+               (1 (ptcp));
+
+# Alb të: subjunctive particle.
+REMOVE (VB_PART) IF (0 ("<të>"i))
+						  (NEGATE 1 (V 1) OR (V 2) OR (V 3) OR (ptcp) OR Clitics);
+REMOVE (VB_PART) IF (0 ("<të>"i))
+						  (1 (V 2 pres ind) OR (V 3 pres ind));
+SELECT (VB_PART) IF (0 ("të"i))
+					(-1 (V))
+					(1 (V 1) OR (V 2) OR (V 3));
+SELECT (VB_PART) IF (0 ("të"i))
+					(-1 ("<do>"i) OR ("<mund>"i) OR ("<që>"i))
+					(1 (V 1) OR (V 2) OR (V 3));
+SELECT (VB_PART) IF (0 ("të"i))
+					(-1 ("<mund>"i))
+					(1 (V) - (NOUN))
+					(NEGATE 1 (ptcp));
+REMOVE (VB_PART) IF (0 ("<të>"i))
+						 (1 (V aor))
+						 (NEGATE 1 ("jam") OR ("dua"));
+SELECT (VB_PART) IF (0 ("<të>"i))
+						 (1 (sbjv sg 2))
+				 		 (NEGATE -1 ("<të>"i));
+SELECT (VB_PART) IF (0 ("<të>"i))
+					(1 ("<na>"i) OR ("<më>"i) OR ("<ma>"i) OR ("<të>"i) OR ("<ta>"i))
+					(2 (V 1) OR (V 2) OR (V 3));
+SELECT (VB_PART) IF (0 ("<t>"i))
+					(NEGATE -1 ("të"i))
+					(1 ("<['’`´ʹʻʼʽ′’]>"r))
+					(2 Clitics)
+					(3 (V 1) OR (V 2) OR (V 3));
+SELECT (VB_PART) IF (0 ("të"i))
+					(1 ("të"i) OR ("<ta>"i))
+					(2 (V 1) OR (V 2) OR (V 3));
+SELECT (VB_PART) IF (0 ("të"i))
+					(1 ("të"i))
+					(2 ("<['’`´ʹʻʼʽ′’]>"r));
+SELECT (VB_PART) IF (0 ("<t>"i))
+					(-1 ("<për>"i))
+					(1 ("<['’`´ʹʻʼʽ′’]>"r));
+SELECT (VB_PART) IF (0 ("<të>"i))
+						 (-1 ("<po>"i))
+						 (1 (V));
+
+# Alb të: pronominal clitic.
+SELECT (CLIT_PRO dat_2sg) IF (0 ("<t>"i))
+									 (-1 ("<të>"i))
+									 (1 ("<['’`´ʹʻʼʽ′’]>"r));
+SELECT (CLIT_PRO acc_3pl) IF (0 ("<i>"i))
+									 (-2 ("<t>"i))
+									 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
+									 (-3 ("<të>"i));
+SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<ta>"i))
+					 (-1 ("të"i))
+					 (1C (V))
+					 (NEGATE 1 (ptcp));	
+SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<ta>"i))
+					 (-1 ("<të>"i))
+					 (-2 ("<për>"i))
+					 (1 (ptcp));
+
+# Alb u: reflexive particle vs. pronominal clitic. 
+REMOVE (VB_PART) IF (0 ("<u>"i))
+					(1 (ind pres) OR (ind ipf) OR (sbjv))
+					(NEGATE 1 (ind pres 3 sg));
+SELECT (VB_PART) IF (0 ("<u>"i))
+				       (1 (aor 3 sg pass))
+				       (NEGATE 1 (pres sg act));
+SELECT (VB_PART) IF (0 ("<u>"i))
+				   (1 (ptcp))
+					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					(-2 ("<t>"i) OR ("<m>"i))
+					(-3 ("<duke>"i));
+SELECT (VB_PART) IF (0 ("<u>"i))
+					(1 (ptcp Gheg))
+					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
+					(-2 ("<t>"i) OR ("<m>"i))
+					(-3 ("<me>"i));
+
+# Alb u: 3pl dat pronominal clitic in constructions with atyre.
+SELECT (dat_3pl) IF (0 ("<u>"i))
+				 (-1 ("<atyre>"i) OR (NOUN pl gen_dat))
+				 (NEGATE -2 (prep with_abl) OR (ART));
+SELECT (dat_3pl) IF (0 ("<u>"i))
+				 (-1 ("<nuk>"i))
+				 (-2 ("<atyre>"i) OR (NOUN pl gen_dat))
+				 (NEGATE -3 (prep with_abl) OR (ART));
+
 SECTION    # Articles
-# Gender and case of the article. Upd 18.05.2025
-REMOVE (n) IF (0 ("<të>"i))
-		      (-1 ("jam"i pl));
-REMOVE (n) IF (0 ("<së>"i))
-		      (-1 (NOUN f sg gen_dat def));
-SELECT (n) IF (0 ("<së>"i))
-			  (1 ("<paku>"i) OR ("<shumti>"i) OR ("<pari>"i) OR ("<dyti>"i) OR ("<treti>"i) OR ("<katërti>"i) OR ("<fundi>"i) OR ("<fundmi>"i) OR ("<shpejti>"i));
-SELECT (n) IF (0 ("<së>"i))
-			  (1 (NOUN abl indef));
-SELECT (gen_dat) IF (0 ("<së>"i))
-					(-1 (NOUN f sg gen_dat def));
-SELECT (abl2) IF (0 ("<të>"i))
-				 (-1 (NOUN abl2));
+# Constructions with articles.
+SELECT (ART) IF (0 ("<të>"i))
+					(-1 (NOUN indef) OR (A) OR Poss)
+					(1 (NOUN) OR (A) OR Poss)
+					(NEGATE 1 (V));
+SELECT (ART) IF (1 (NOUN gen_dat def) OR Poss OR (NUM f));
+SELECT (ART) IF (0 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
+					 (-1 ("<më>"i));
+SELECT (ART) IF (0 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
+					 (1 (A))
+					 (-1 (ADV))
+					 (-2 ("<më>"i));
+SELECT (ART) IF (0 ("<i>"i))
+				  (1 (A))
+				  (-1 ("<më>"i) OR ("<një>"i));
+REMOVE (CLIT_PRO) IF (1 ("<tij>"i) OR ("<saj>"i) OR ("<tyre>"i));
+REMOVE (CLIT_PRO) IF (-1 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
+			         (-2 ("<më>"i));
 
-# Gender and case of the article with definite accusatives. 02.01.2026
-SELECT (acc cont sg f) IF (0 ("<e>"i))
-				  		(-1 (NOUN f acc sg def))
-				  		(1 (A f));
-SELECT (A sg f) IF (-1 ("<e>"i)) 
-						(-2 (NOUN f acc sg def));
-				 
-# Articles with weekdays. 01.01.2026
+# Articles with weekdays.
 SELECT (ART acc dist sg f) IF (0 ("<të>"i))
 										(1 (acc sg))
 			  						   (1 Weekdays);
@@ -780,34 +1316,24 @@ REMOVE (ART abl2) IF (0 ("<të>"i))
 							(1 (abl pl))
 			  				(1 Weekdays);
  
-# Articles after "është" and "ishte". 02.01.2026
+# Articles after the auxiliary jam 'be'.
 SELECT (nom sg) IF (0 (ART))
 						 (-1 ("<është>"i) OR ("<ishte>"i));
 REMOVE (cont) IF (0 (ART))
 						 (-1 ("<është>"i) OR ("<ishte>"i));
 SELECT (nom pl) IF (0 (ART))
-					 	 (-1 ("<janë>"i) OR ("<ishin>"i));
-
-# Contact vs. distant position of the article. Upd 02.01.2026
-REMOVE (dist) IF (0 (ART))
-				 (-1 (NOUN nom def) OR (NOUN acc def) OR (NOUN m sg gen_dat def));
-REMOVE (cont) IF (0 ("<të>"i))
-				    (-1 Poss)
-				    (1 (A) OR (NOUN gen_dat sg def) OR (NOUN gen_dat pl));
-SELECT (dist nom) IF (0 ("<të>"i))
-				     (-1 ("jam"))
-					  (1 (NOUN) OR (A));
-SELECT (dist acc) IF (0 ("<të>"i))
-				     		(-1 (NOUN acc indef))
-							(-2 (PR with_acc))
-							(NEGATE 1 Weekdays);
-SELECT (dist acc) IF (0 ("<të>"i))
-				     		(-1 (NOUN acc indef))
-							(-2 ("<të>"i))
-							(-3 (PR with_acc));
-SELECT (dist acc) IF (0 ("<të>"i))
-				     		(1 (NOUN acc indef))
-							(-1 (PR with_acc));
+					 	 (-1 ("jam"i pres pl) OR ("jam"i ipf pl));
+SELECT (nom pl) IF (0 ("<të>"i))
+					(-1 ("<më>"i))
+				   (-2 ("jam" pl))
+					(1 (NOUN) OR (A));
+SELECT (nom sg) IF (0 (ART))
+						 (-1 (NOUN nom sg))
+						 (-2 ("jam"i pres) OR ("jam"i ipf));
+SELECT (nom sg) IF (0 (ART))
+						 (-1 (NOUN nom sg))
+						 (-2 ("<një>"i))
+						 (-3 ("jam"i pres) OR ("jam"i ipf));
 SELECT (pl) IF (0 ("<të>"i))
 				   (-1 ("jam" pl))
 					(1 (NOUN) OR (A));
@@ -815,51 +1341,11 @@ SELECT (pl) IF (0 ("<të>"i))
 				   (-1 ("jam" ptcp))
 					(-2 ("kam"))
 					(1 (NOUN) OR (A));
+SELECT (dist nom) IF (0 ("<të>"i))
+				     (-1 ("jam"))
+					  (1 (NOUN) OR (A));
 
-# Some constructions with articles (not verbal particles or clitics). Upd 03.01.2026
-SELECT (ART) IF (1 ("<një>"i) OR ("<këtij>"i) OR ("<kësaj>"i) OR ("<këtyre>"i) OR ("<atij>"i) OR ("<asaj>"i) OR ("<atyre>"i) OR ("cili"i));
-SELECT (ART) IF (0 ("<të>"i))
-					 (-1 (NOUN indef) OR (A) OR Poss)
-					 (1 (NOUN) OR (A) OR Poss);
-SELECT (ART) IF (1 (NOUN gen_dat def) OR Poss OR (NUM f));
-SELECT (pl) IF (0 ("<të>"i))
-					(1 (NOUN pl def) OR (A pl def) OR (NUM f))
-					(-1 (".") OR ("?") OR ("!") | BOS);
-REMOVE (abl2) IF (0 ("<të>"i))
-				 	  (1 (NOUN nom) OR (NOUN acc) OR (NUM f nom) OR (NUM f acc))
-				 	  (NEGATE 1 (NOUN) - (A));
-REMOVE (abl) IF (0 ("<të>"i))
-				 	  (1 (NOUN nom) OR (NOUN acc) OR (NUM f nom) OR (NUM f acc))
-				 	  (NEGATE 1 (NOUN) - (A));
-REMOVE (gen_dat) IF (0 ("<të>"i))
-				 	  (1 (NOUN nom) OR (NOUN acc) OR (NUM f nom) OR (NUM f acc))
-				 	  (NEGATE 1 (NOUN) - (A));
-REMOVE (nom) IF (0 (NUM))
-			      (1 (NOUN));
-REMOVE (acc) IF (0 (NUM))
-			    	(1 (NOUN));
-REMOVE (nom) IF (0 (NUM))
-					(1 ("<të>"i))
-					(2 (NOUN gen_dat def) OR (A) OR (PRO));
-REMOVE (nom) IF (0 ("<të>"i))
-					(-1 (NOUN gen_dat pl))
-					(1 (NOUN gen_dat def));
-REMOVE (acc) IF (0 (NUM))
-					(1 ("<të>"i))
-					(2 (NOUN gen_dat def) OR (A) OR (PRO));
-REMOVE (acc) IF (0 ("<të>"i))
-					(-1 (NOUN gen_dat pl))
-					(1 (NOUN gen_dat def));
-REMOVE (cont) IF (0 ("<e>"i))
-			    	(-1 (NOUN nom sg f indef));
-REMOVE (m) IF (0 ("<e>"i))
-				  (-1 (NOUN f sg nom));
-REMOVE (n) IF (0 ("<e>"i))
-				  (-1 (NOUN f sg nom));
-REMOVE (sg) IF (0 ("<të>"i))
-					(-1 (NOUN gen_dat pl));
-
-# Articulated i gjithë, i tërë, i cili. Upd 03.01.2026
+# Articles with (i) gjithë, (i) tërë 'all'.
 SELECT (ART) IF (0 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
 					 (1 ("gjithë"i) OR ("tërë"i));
 REMOVE (n) IF (0 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
@@ -867,14 +1353,14 @@ REMOVE (n) IF (0 ("<i>"i) OR ("<e>"i) OR ("<të>"i))
 REMOVE (cont) IF (0 ("<e>"i) OR ("<të>"i))
 				 	  (1 ("gjithë"i) OR ("tërë"i))
 					  (NEGATE 2 (NOUN gen_dat) OR (PRO gen_dat));
-SELECT (acc cont) IF (0 ("<e>"i))
-					  		(-1 (NOUN acc def))
-				 	  		(1 ("gjithë"i) OR ("tërë"i))
-					  		(2 (NOUN gen_dat) OR (PRO gen_dat));
 SELECT (f nom sg) IF (0 ("<e>"i))
 							(1 ("<gjitha>") OR ("<tëra>"));
 SELECT (pl) IF (0 ("<të>"i))
 			  		(1 ("<gjitha>") OR ("<tëra>"));
+REMOVE (sg) IF (0 ("<të>"i))
+			  		(1 ("<gjitha>") OR ("<gjithë>"))
+					(2 (NOUN pl nom def) OR (NOUN pl acc def))
+					(-1 BOSPunct);
 SELECT (abl2) IF (0 ("<të>"i))
 				 	  (1 ("gjithë"i abl2));
 REMOVE (abl2) IF (0 ("<të>"i))
@@ -886,24 +1372,40 @@ REMOVE (acc) IF (0 ("<të>"i))
 REMOVE (abl) IF (0 ("<të>"i))
 				 	 (1 ("gjithë"i nom) OR ("tërë"i nom) OR ("gjithë"i acc) OR ("tërë"i acc))
 					 (NEGATE 2 (NOUN gen_dat) OR (PRO gen_dat));
+REMOVE (abl) IF (0 ("<të>"i))
+			  		(1 ("<gjitha>") OR ("<gjithë>"))
+					(2 (NOUN pl nom def) OR (NOUN pl acc def))
+					(-1 BOSPunct);
 REMOVE (abl2) IF (0 ("<të>"i))
 				 	 (1 ("gjithë"i nom) OR ("tërë"i nom) OR ("gjithë"i acc) OR ("tërë"i acc))
 					 (NEGATE 2 (NOUN gen_dat) OR (PRO gen_dat));
+REMOVE (abl2) IF (0 ("<të>"i))
+			  		(1 ("<gjitha>") OR ("<gjithë>"))
+					(2 (NOUN pl nom def) OR (NOUN pl acc def))
+					(-1 BOSPunct);
 REMOVE (gen_dat) IF (0 ("<të>"i))
 				 		 (1 ("gjithë"i nom) OR ("tërë"i nom) OR ("gjithë"i acc) OR ("tërë"i acc))
 					  	 (NEGATE 2 (NOUN gen_dat) OR (PRO gen_dat));
+REMOVE (gen_dat) IF (0 ("<të>"i))
+			  		(1 ("<gjitha>") OR ("<gjithë>"))
+					(2 (NOUN pl nom def) OR (NOUN pl acc def))
+					(-1 BOSPunct);
 SELECT (def) IF (0 ("<gjitha>"i) OR ("<tëra>"))
 			    	 (-1 ("<e>"));
 SELECT (def) IF (0 ("<gjithi>"i) OR ("<tëri>"))
 			   	 	 (-1 ("<i>"));
+
+# Articles with (i) cili 'which'.
+REMOVE (cont) IF (0 (ART))
+			      (1 ("cili"i));
 REMOVE (sg) IF (0 ("<të>"))
 			      (1 ("<cilët>"i) OR ("<cilat>"i));
 REMOVE (pl) IF (0 ("<të>"))
 			      (1 ("cili"i sg));
 SELECT (m) IF (0 ("<të>"))
 			      (1 ("cili"i m sg));
-SELECT (f) IF (0 ("<të>"))
-			      (1 ("cili"i m sg));
+SELECT (f) IF (0 ("<të>") OR ("<e>"))
+			      (1 ("cili"i f sg));
 REMOVE (gen_dat) IF (0 ("<të>"))
 			      		 (1 ("<cilët>"i) OR ("<cilat>"i));
 REMOVE (abl) IF (0 ("<të>"))
@@ -915,7 +1417,40 @@ REMOVE (nom) IF (0 ("<të>"))
 REMOVE (acc) IF (0 ("<të>"))
 			      	 (1 ("cili"i gen_dat));
 
-# Article in genitival phrases. Upd 24.12.2025
+# Article before pl tjetër 'other'.
+SELECT (ART sg) IF (0 ("<të>"i))
+					   (1 ("tjetër"i sg));
+SELECT (ART pl) IF (0 ("<të>"i) OR ("<e>"i))
+					   (1 ("tjetër"i pl));
+SELECT (abl2) IF (0 ("<të>"i))
+					 (1 ("tjetër"i pl))
+					 (-1 (NOUN abl2));
+SELECT (abl2) IF (0 ("<të>"i))
+					  (1 ("tjetër"i abl2));
+REMOVE (nom) IF (0 ("<të>"i))
+					(1 ("<tjerë>"i) OR ("<tjera>"i))
+					(-1 (NOUN gen_dat pl) OR (NOUN abl pl) OR (NOUN acc pl))
+					(NEGATE -1 (NOUN nom pl));
+REMOVE (acc) IF (0 ("<të>"i))
+					(1 ("<tjerë>"i) OR ("<tjera>"i))
+					(-1 (NOUN gen_dat pl) OR (NOUN abl pl));
+REMOVE (abl) IF (0 ("<të>"i))
+					(1 ("<tjerë>"i) OR ("<tjera>"i))
+					(-1 (NOUN nom pl) OR (NOUN acc pl));
+REMOVE (gen_dat) IF (0 ("<të>"i))
+					(1 ("<tjerë>"i) OR ("<tjera>"i))
+					(-1 (NOUN nom pl) OR (NOUN acc pl));
+REMOVE (abl2) IF (0 ("<të>"i))
+					(1 ("<tjerë>"i) OR ("<tjera>"i))
+					(-1 (NOUN nom pl) OR (NOUN acc pl) OR (NOUN abl pl) OR (NOUN gen_dat pl));
+REMOVE (nom) IF (0 ("<të>"i))
+					 (1 ("tjetër"i pl abl) OR ("tjetër"i pl abl2) OR ("tjetër"i pl gen_dat));
+REMOVE (acc) IF (0 ("<të>"i))
+					 (1 ("tjetër"i pl abl) OR ("tjetër"i pl abl2) OR ("tjetër"i pl gen_dat));
+REMOVE (abl2) IF (0 ("<të>"i))
+					  (1 ("tjetër"i pl abl) OR ("tjetër"i pl gen_dat));
+
+# Articles in genitival phrases.
 SELECT (cont pl) IF (0 ("<e>"i))
 					(-1 (NOUN nom pl def) - (NOUN acc pl def))
 					(1 (NOUN gen_dat def) OR Poss);
@@ -937,8 +1472,40 @@ SELECT (m nom sg) IF (0 ("<i>"i))
 SELECT (m gen_dat cont sg) IF (0 ("<të>"i))
 							  (-1 (NOUN gen_dat sg def))
 							  (1 (NOUN gen_dat def) OR Poss);
+
+# Articles with definite accusatives.
+SELECT (acc cont sg f) IF (0 ("<e>"i))
+				  		(-1 (NOUN f acc sg def))
+				  		(1 (A f));
+SELECT (acc cont) IF (0 ("<e>"i))
+					  		(-1 (NOUN acc def))
+				 	  		(1 ("gjithë"i) OR ("tërë"i))
+					  		(2 (NOUN gen_dat) OR (PRO gen_dat));
+SELECT (acc dist sg f) IF (0 ("<të>"i))
+					(-1 ("<më>"i))
+					(-2 (NOUN f acc sg def));
+SELECT (acc dist sg m) IF (0 ("<të>"i))
+					(-1 ("<më>"i))
+					(-2 (NOUN m acc sg def) OR (NOUN mf acc sg def));
+
+# Articles in NPs with nominative prepositions.
+SELECT (nom sg m) IF (0 ("<i>"i))
+					 (-1 (NOUN m nom sg def) OR (NOUN mf nom sg def))
+					 (-2 (PR with_nom));
+SELECT (nom sg f) IF (0 ("<e>"i))
+					 (-1 (NOUN f nom sg def))
+					 (-2 (PR with_nom));
+SELECT (cont nom pl m) IF (0 ("<e>"i))
+						  (-1 (NOUN m pl def))
+						  (-2 (PR with_nom));
+SELECT (cont nom pl f) IF (0 ("<e>"i))
+						  (-1 (NOUN f pl def) OR (NOUN mf pl def))
+						  (-2 (PR with_nom));
+SELECT (nom) IF (0 ("<e>"i))
+					(-1 (NOUN nom def))
+				   (-2 (PR with_nom));
 				 
-# Contact vs. distant position of the article: NPs with Accusative prepositions "me", "në" et al. Upd 02.01.2026
+# Articles in NPs with accusative prepositions.
 SELECT (dist acc m) IF (0 ("<të>"i))
 				      (1 (A) OR Poss)
 						(NEGATE 1 (V))
@@ -961,36 +1528,8 @@ SELECT (cont acc f) IF (0 ("<e>"i))
 SELECT (dist) IF (0 ("<të>"i))
 				     (-1 (A) OR Poss)
 					  (1 (NOUN gen_dat));
-
-# Form of the article and Nominative of indefinite singular nouns: NPs with Nominative prepositions "nga", "tek" et al. Upd 03.01.2026
-SELECT (nom sg m) IF (0 ("<i>"i))
-					 (-1 (NOUN m nom sg def) OR (NOUN mf nom sg def))
-					 (-2 (PR with_nom));
-SELECT (nom sg f) IF (0 ("<e>"i))
-					 (-1 (NOUN f nom sg def))
-					 (-2 (PR with_nom));
-SELECT (cont nom pl m) IF (0 ("<e>"i))
-						  (-1 (NOUN m pl def))
-						  (-2 (PR with_nom));
-SELECT (cont nom pl f) IF (0 ("<e>"i))
-						  (-1 (NOUN f pl def) OR (NOUN mf pl def))
-						  (-2 (PR with_nom));
-SELECT (nom sg) IF (0 (NOUN sg indef))
-				   (-1 ("<një>"i))
-				   (-2 (PR with_nom));
-SELECT (nom sg) IF (0 (NOUN sg indef))
-				   (-1 ("<tjetër>"i))
-				   (-2 ("<një>"i))
-				   (-3 (PR with_nom));
-SELECT (nom) IF (0 ("<e>"i))
-					(-1 (NOUN nom def))
-				   (-2 (PR with_nom));
 				
-# Form of the article and Noun vs. Adjective: NPs with Ablative prepositions "prej", "sipas" et al.
-SELECT (NOUN) IF (0 (NOUN) - (A))
-				 (1 ("<të>"i) OR ("<së>"i))
-				 (-1 (PR with_abl))
-				 (NEGATE -1 ("<për>"i));
+# Articles in NPs with ablative prepositions.
 SELECT (abl pl m) IF (0 ("<të>"i))
 					 (-1 (NOUN m pl abl))
 					 (-2 (PR with_abl))
@@ -1008,609 +1547,86 @@ SELECT (dist abl sg) IF (0 ("<të>"i))
 						(-3 (PR with_abl))
 						(NEGATE -3 ("<për>"i));
 
-SECTION    # Pronouns and pronominal clitics
-# Pronoun "ta" is not a clitic after prepositions (full form is used) and is a clitic before a verb.
-SELECT (VB_PART) IF (0 ("<ta>"i))
-					(1 (V))
-					(-1 (V) OR (Questions) OR ("<po>"i));
-SELECT (PRO) IF (0 ("<ta>"i))
-				(-1 ("<në>"i) OR ("<nëpër>"i) OR ("<nën>"i) OR ("<mbi>"i) OR ("<ndër>"i));
-SELECT (VB_PART) IF (0 ("<ta>"i))
-				    (-1 ("<për>"i))
-                    (1 (ptcp));
+# Number of the article.
+SELECT (pl) IF (0 ("<të>"i))
+					(1 (NOUN pl def) OR (A pl def) OR (NUM f))
+					(-1 (".") OR ("?") OR ("!") | BOS);
+REMOVE (sg) IF (0 ("<të>"i))
+					(-1 (NOUN gen_dat pl));
 
-# The word "i" is not an article between verbs and in analytical constructions. Upd 18.05.2025
-REMOVE (ART) IF (0 ("<i>"i))
-				(-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				(-2 ("<t>"i));
-SELECT (acc_3pl) IF (0 ("<i>"i))
-					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(-2 ("<m>"i));
+# Gender of the article.
+REMOVE (m) IF (0 ("<e>"i))
+				  (-1 (NOUN f sg nom));
+REMOVE (n) IF (0 ("<e>"i))
+				  (-1 (NOUN f sg nom));
+REMOVE (n) IF (0 ("<të>"i))
+		      (-1 ("jam"i pl));
+REMOVE (n) IF (0 ("<së>"i))
+		      (-1 (NOUN f sg gen_dat def));
+SELECT (n) IF (0 ("<së>"i))
+			  (1 ("<paku>"i) OR ("<shumti>"i) OR ("<pari>"i) OR ("<dyti>"i) OR ("<treti>"i) OR ("<katërti>"i) OR ("<fundi>"i) OR ("<fundmi>"i) OR ("<shpejti>"i));
+SELECT (n) IF (0 ("<së>"i))
+			  (1 (NOUN abl indef));
 
-# The word "i" is not an article before finite verbal forms. 02.01.2026
-REMOVE (ART) IF (0 ("<i>"i) OR ("<e>"i))
-					 (1 (V 1) OR (V 2) OR (V 3));
-
-# The word "e" is not an article before analytical verb forms. 24.12.2025
-REMOVE (ART) IF (0 ("<e>"i))
-				(1 ("kam"i))
-				(2 (ptcp));
-
-# The word "e" is a conjunction, not an article between numerals. 02.01.2026
-SELECT (CONJ) IF (0 ("<e>"i))
-				(-1 (NUM))
-				(1 (NUM));
-REMOVE (f) IF (0 (NUM))
-				(1 ("<e>"i))
-				(2 (NUM));
-REMOVE (m) IF (0 (NUM))
-				(1 ("<e>"i))
-				(2 (NUM));
-REMOVE (acc) IF (0 (NUM))
-				(1 ("<e>"i))
-				(2 (NUM));
-REMOVE (nom) IF (0 (NUM))
-				(1 ("<e>"i))
-				(2 (NUM));
-
-# Clitics "u", "ua" are not interjections between verbs and in analytical constructions. Upd 18.05.2025
-REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
-				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				 (-2 ("<t>"i));
-REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
-				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				 (-2 ("<s>"i));
-REMOVE (INTJ) IF (0 ("<u>"i) OR ("<ua>"i))
-				 (-1 ("<mos>"i) OR ("<nuk>"i));
-
-# The word "u" is a 3pl dat clitic in constructions with "atyre". 01.01.2026
-SELECT (dat_3pl) IF (0 ("<u>"i))
-				 (-1 ("<atyre>"i) OR (NOUN pl gen_dat))
-				 (NEGATE -2 (prep with_abl) OR (ART));
-SELECT (dat_3pl) IF (0 ("<u>"i))
-				 (-1 ("<nuk>"i))
-				 (-2 ("<atyre>"i) OR (NOUN pl gen_dat))
-				 (NEGATE -3 (prep with_abl) OR (ART));
-
-# The word "u" is a particle in constructions with aor 3 sg pass. 02.01.2026
-SELECT (VB_PART) IF (0 ("<u>"i))
-				        (1 (aor 3 sg pass))
-				        (NEGATE 1 (pres sg act));
-
-# Pronouns "tij", "saj", "tyre" are possessive pronouns after articles and personal pronouns after prepositions. Upd 03.01.2026
-REMOVE (CLIT_PRO) IF (1 ("<tyre>"i));
-REMOVE ("abl") IF (0 ("<tyre>"i))
-				  (-1 (ART));
-SELECT ("abl") IF (0 ("<tyre>"i))
-				  (-1 (PR with_abl));
-REMOVE (PRO m) IF (0 ("<tyre>"i))
-				  (-1 (ART));
-REMOVE (PRO f) IF (0 ("<tyre>"i))
-				  (-1 (ART));
-REMOVE (CLIT_PRO) IF (1 ("<tij>"i));
-REMOVE (m abl) IF (0 ("<tij>"i))
-				  (-1 (ART));
-SELECT (m abl) IF (0 ("<tij>"i))
-				  (-1 (PR with_abl));
-REMOVE (CLIT_PRO) IF (1 ("<saj>"i));
-REMOVE (f abl) IF (0 ("<saj>"i))
-				  (-1 (ART));
-SELECT (f abl) IF (0 ("<saj>"i))
-				  (-1 (PR with_abl));
-
-# Unarticulated gjithë and tërë do not have inflection.
-REMOVE (m) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
-			  (NEGATE -1 (ART));
-REMOVE (f) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
-			  (NEGATE -1 (ART));
-
-# Articulated gjithë and tërë do not have (in)definite forms before definite nouns. 02.01.2026
-REMOVE (indef) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
-			  			(-1 ("<të>"i))
-						(1 (NOUN pl def));
-SELECT (pl) IF (0 ("<gjithë>"i) OR ("<tërë>"i))
-			  			(-1 ("<të>"i))
-						(1 (NOUN pl def));
-				  
-# Gender of demonstratives depends on the next noun. 02.01.2026
-SELECT (m) IF (0 ("<këtë>"i) OR ("<këtyre>"i) OR ("<atë>"i) OR ("<atyre>"i))
-			  (1 (NOUN m) OR (NOUN sg mf));
-SELECT (f) IF (0 ("<këtë>"i) OR ("<këtyre>"i) OR ("<atë>"i) OR ("<atyre>"i))
-			  (1 (NOUN f) OR (NOUN pl mf));
-
-# Gender and case of possessives and "tjetër" depends of the previous noun. 02.01.2026
-SELECT (acc) IF (0 Poss)
-				  	 (-1 (NOUN acc sg def));
-SELECT (nom) IF (0 Poss)
-				  	 (-1 (NOUN nom sg def));
-REMOVE (acc) IF (0 Poss)
-				  	 (-1 (NOUN gen_dat sg def));
-REMOVE (nom) IF (0 Poss)
-				  	 (-1 (NOUN gen_dat sg def));
-SELECT (m) IF (0 ("<tjetër>"i))
-				  (-1 (NOUN m sg));
-SELECT (f) IF (0 ("<tjetër>"i))
-				  (-1 (NOUN f sg));
-
-# Nouns after çdo 'every' are singular, not plural. 02.01.2026
-REMOVE (pl) IF (0 (NOUN))
-			  (-1 ("<çdo>"i));
-
-SECTION    # Unchangeable POS
-# Reflexive particle u. 
-REMOVE (VB_PART) IF (0 ("<u>"i))
-					(1 (V ind prs) OR (V ind ipf) OR (V sbjv))
-					(NEGATE 1 (V ind prs 3sg));
-
-# Alb të të: verb particle + pronominal clitic. Upd 03.01.2026
-SELECT (VB_PART) IF (0 ("të"i))
-					(1 ("të"i) OR ("<ta>"i))
-					(2 (V 1) OR (V 2) OR (V 3));
-SELECT (VB_PART) IF (0 ("të"i))
-					(1 ("të"i))
-					(2 ("<['’`´ʹʻʼʽ′’]>"r));
-SELECT (CLIT_PRO dat_2sg) IF (0 ("<t>"i))
-									 (-1 ("<të>"i))
-									 (1 ("<['’`´ʹʻʼʽ′’]>"r));
-SELECT (CLIT_PRO acc_3pl) IF (0 ("<i>"i))
-									 (-2 ("<t>"i))
-									 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-									 (-3 ("<të>"i));
-SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<ta>"i))
-					 (-1 ("të"i))
-					 (1C (V))
-					 (NEGATE 1 (ptcp));	
-SELECT (CLIT_PRO) IF (0 ("<të>"i) OR ("<ta>"i))
-					 (-1 ("<të>"i))
-					 (-2 ("<për>"i))
-					 (1 (ptcp));
-
-# Alb në immediately before the (pro)noun is a preposition, not a conjunction.
-REMOVE (CONJ) IF (0 ("<në>"i))
-				 (1 (NOUN acc) OR (PRO));
-				 
-# Constructions with më: pronominal clitic vs. article vs. "more". No verbs or indefinite adjectives after comp/sup "më" and article. Upd 02.01.2026
-SELECT (ART) IF (0 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
-					 (-1 ("<më>"i));
-SELECT (ART) IF (0 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
-					 (1 (A))
-					 (-1 (ADV))
-					 (-2 ("<më>"i));
-SELECT (PART) IF (0 ("<më>"i))
-				 (1 ("<e>"i) OR ("<i>"i) OR ("<të>"i) OR ("<së>"i));
-REMOVE (ptcp) IF (-1 ("<e>"i) OR ("<i>"i))
-					  (-2 (ADV))
-					  (-3 ("<më>"i));
-REMOVE (A sg indef) IF (-1 ("<e>"i) OR ("<i>"i))
-					   (-2 ("<më>"i));
-REMOVE (A indef) IF (-1 ("<e>"i) OR ("<i>"i))
-						 (-2 (ADV))
-					    (-3 ("<më>"i));
-REMOVE (A pl) IF (-1 ("<e>"i) OR ("<i>"i))
-				 	  (-2 ("<më>"i));
-SELECT (A m sg) IF (-1 ("<i>"i))
-					  (-2 (ADV))
-					  (-3 ("<më>"i));
-SELECT (A f sg) IF (-1 ("<e>"i))
-					  (-2 (ADV))
-					  (-3 ("<më>"i));
-REMOVE (NOUN) IF (-1 ("<e>"i) OR ("<i>"i))
-				 (-2 ("<më>"i));
-REMOVE (V) IF (-1 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
-			 	 (-2 ("<më>"i));
-REMOVE (CLIT_PRO) IF (-1 ("<e>"i) OR ("<i>"i) OR ("<të>"i))
-			         (-2 ("<më>"i));
+# Case of the article.
+SELECT (gen_dat) IF (0 ("<së>"i))
+					(-1 (NOUN f sg gen_dat def));
+SELECT (gen_dat f) IF (0 ("<të>"i))
+						(-1 (NOUN f sg gen_dat indef))
+						(-2 ("<një>"i))
+						(-3 (ART));
+SELECT (gen_dat m) IF (0 ("<të>"i))
+						(-1 (NOUN m sg gen_dat indef))
+						(-2 ("<një>"i))
+						(-3 (ART));
 SELECT (abl) IF (-1 ("<së>"i))
 					(-2 ("<më>"i));
-					 
-# Alb më, të, etc.: clitic pronoun (resolve in analytical constructions, e.g. duke na shkruar, and with 2sg subjunctive). Upd 18.05.2025
-SELECT (CLIT_PRO) IF (0 Clitics)
-					 (-1 ("<të>"i) OR ("<t>"i))
-					 (1 (V sbjv 2 sg));
-SELECT (CLIT_PRO) IF (0 Clitics)
-					 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					 (-2 ("<t>"i))
-					 (1 (V sbjv 2 sg));
-REMOVE (INTJ) IF (0 ("<na>"i))
-				 (-1 ("<të>"i) OR ("<t>"i))
-				 (1 (V));
-REMOVE (INTJ) IF (0 ("<na>"i))
-				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				 (-2 ("<t>"i))
-				 (1 (V));
-SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
-					 (NEGATE 0 ("<u>"i))
-				     (1 (ptcp))
-					 (-1 ("<duke>"i));
-SELECT (CLIT_PRO dat_2sg) IF (0 ("<ta>"i))
-							 (1 (ptcp))
-							 (-1 ("<duke>"i));
-REMOVE (INTJ) IF (0 ("<u>"i))
-				 (1 (ptcp))
-				 (-1 ("<duke>"i));
-SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
-					 (NEGATE 0 ("<u>"i))
-				     (1 ("<ptcp>"i))
-					 (-1 ("<të>"i))
-					 (-2 ("<për>"i));
-REMOVE (INTJ) IF (0 ("<u>"i))
-				 (1 ("<ptcp>"i))
-				 (-1 ("<të>"i))
-				 (-2 ("<për>"i));
-SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
-					 (NEGATE 0 ("<u>"i))
-				     (1 ("<ptcp>"i))
-					 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					 (-2 ("<t>"i))
-					 (-3 ("<për>"i));
-REMOVE (INTJ) IF (0 ("<u>"i))
-				 (1 ("<ptcp>"i))
-				 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-				 (-2 ("<t>"i))
-				 (-3 ("<për>"i));
-SELECT (CLIT_PRO) IF (0 Clitics)
-					 (NEGATE 0 ("<u>"i))
-				     (1 ("<ptcp>"i))
-					 (-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					 (-2 ("<t>"i) OR ("<m>"i))
-					 (-3 ("<duke>"i));
-SELECT (VB_PART) IF (0 ("<u>"i))
-				    (1 ("<ptcp>"i))
-					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(-2 ("<t>"i) OR ("<m>"i))
-					(-3 ("<duke>"i));
-SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
-					 (NEGATE 0 ("<u>"i))
-				     (1 ("<ptcp>"i))
-					 (-1 ("<pa>"i))
-					 (NEGATE -2 ("<e>"i));
-REMOVE (INTJ) IF (0 ("<u>"i))
-				 (1 ("<ptcp>"i))
-				 (-1 ("<pa>"i));
-SELECT (VB_PART) IF (0 ("<u>"i))
-					(1 ("<ptcp>"i))
-					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(-2 ("<t>"i) OR ("<m>"i))
-					(-3 ("<pa>"i));
-SELECT (CLIT_PRO) IF (0 Clitics OR ("<e>"i))
-					 (NEGATE 0 ("<të>"i) OR ("<u>"i))
-				     (1 (ptcp Gheg))
-					 (-1 ("<me>"i));
-REMOVE (INTJ) IF (0 ("<u>"i))
-				 (1 (ptcp Gheg))
-				 (-1 ("<me>"i));
-SELECT (VB_PART) IF (0 ("<u>"i))
-					(1 (ptcp Gheg))
-					(-1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(-2 ("<t>"i) OR ("<m>"i))
-					(-3 ("<me>"i));
-SELECT (CLIT_PRO) IF (0 ("<të>"i))
-				     (1 (ptcp))
-					 (-1 ("<të>"i))
-					 (-2 ("<për>"i));
-
-# Alb të: verbal particle or acc dist article (resolve in analytical constructions of the type për të shkruar, me të shkruar). Upd 24.12.2025
-SELECT (VB_PART) IF (0 ("<të>"i))
-					(1 Clitics OR ("<mos>"i))
-				   (2 (ptcp))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (ART pl) IF (0 ("<të>"i))
-					(1 (ptcp) - (A) OR (A))
-					(-1 (NOUN pl) OR (NUM))
-			      (NEGATE -1 ("<një>"i));
-SELECT (VB_PART) IF (0 ("<t>"i))
-					(1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(2 Clitics OR ("<mos>"i))
-				    (3 (ptcp))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (VB_PART) IF (0 ("<të>"i))
-					(1 Clitics OR ("<mos>"i))
-				    (2 (ptcp))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (VB_PART) IF (0 ("<t>"i))
-					(1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(2 Clitics OR ("<mos>"i))
-				    (3 (ptcp))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (VB_PART) IF (0 ("<të>"i))
-					(1 ("<na>"i))
-					(2 ("<e>"i) OR ("<i>"i))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (VB_PART) IF (0 ("<t>"i))
-					(1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(2 ("<na>"i))
-					(3 ("<e>"i) OR ("<i>"i))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (VB_PART) IF (0 ("<të>"i))
-					(1 ("<mos>"i))
-					(2 ("<na>"i))
-					(3 ("<e>"i) OR ("<i>"i))
-					(-1 ("<për>"i) OR ("<me>"i));
-SELECT (VB_PART) IF (0 ("<t>"i))
-					(1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(2 ("<mos>"i))
-					(3 ("<na>"i))
-					(4 ("<e>"i) OR ("<i>"i))
-					(-1 ("<për>"i) OR ("<me>"i));
-REMOVE (PRO) IF (0 ("<të>"i))
-				(1 (ptcp) - (NOUN))
-			    (-1 ("<për>"i) OR ("<me>"i));
-REMOVE (PRO) IF (0 ("<të>"i))
-			    (-1 (PRO));
-REMOVE (PRO) IF (0 ("<të>"i))
-			    (-1 ("<një>"i));
-REMOVE (CLIT_PRO) IF (0 ("<të>"i))
-					 (1 (ptcp) - (NOUN))
-					 (-1 ("<për>"i) OR ("<me>"i));
-REMOVE (CLIT_PRO) IF (0 ("<të>"i))
-					 (-1 ("<një>"i));
-REMOVE (ART abl2) IF (0 ("<të>"i))
-				     (1 (ptcp) - (NOUN))
-				     (-1 ("<për>"i) OR ("<me>"i));
-REMOVE (ART abl) IF (0 ("<të>"i))
-				    (1 (ptcp) - (NOUN))
-				    (-1 ("<për>"i) OR ("<me>"i));
-
-# Alb të: Subjunctive particle between two verbs and after "do", "mund", "që" and in some other cases. Upd 03.01.2026
-SELECT (VB_PART) IF (0 ("të"i))
-					(-1 (V))
-					(1 (V 1) OR (V 2) OR (V 3));
-SELECT (VB_PART) IF (0 ("të"i))
-					(-1 ("<do>"i) OR ("<mund>"i) OR ("<që>"i))
-					(1 (V 1) OR (V 2) OR (V 3));
-SELECT (VB_PART) IF (0 ("të"i))
-					(-1 ("<mund>"i))
-					(1 (V) - (NOUN))
-					(NEGATE 1 (ptcp));
-SELECT (V) IF (0 (V) - (NOUN))
-				  (NEGATE 0 (ptcp))
-				  (-1 ("të"i))
-				  (-2 ("<mund>"i));
-SELECT (VB_PART) IF (0 ("<të>"i))
-						 (1 (sbjv sg 2))
-				 		 (NEGATE -1 ("<të>"i));
-SELECT (VB_PART) IF (0 ("<të>"i))
-					(1 ("<na>"i) OR ("<më>"i) OR ("<ma>"i) OR ("<të>"i) OR ("<ta>"i))
-					(2 (V 1) OR (V 2) OR (V 3));
-SELECT (VB_PART) IF (0 ("<t>"i))
-					(NEGATE -1 ("të"i))
-					(1 ("<['’`´ʹʻʼʽ′’]>"r))
-					(2 Clitics)
-					(3 (V 1) OR (V 2) OR (V 3));
-
-# Alb të: Not article before a finite verb. 02.01.2026
-REMOVE (ART) IF (0 ("të"i))
-					(1 (V 1) OR (V 2) OR (V 3));
-
-# Alb të: Not subjunctive particle before aorist with some exceptions. 03.01.2026
-REMOVE (VB_PART) IF (0 ("<të>"i))
-						 (1 (V aor))
-						 (NEGATE 1 ("jam") OR ("dua"));
-
-# Alb të: Article before tjetër. 02.01.2026
-SELECT (ART sg) IF (0 ("<të>"i))
-					    (1 ("tjetër"i sg));
-SELECT (ART pl) IF (0 ("<të>"i) OR ("<e>"i))
-					    (1 ("tjetër"i pl));
 SELECT (abl2) IF (0 ("<të>"i))
-					  (1 ("<tjerë>"i) OR ("<tjera>"i))
-					  (-1 (NOUN abl2));
-REMOVE (nom) IF (0 ("<të>"i))
-					 (1 ("<tjerë>"i) OR ("<tjera>"i))
-					 (-1 (NOUN gen_dat pl) OR (NOUN abl pl));
-REMOVE (acc) IF (0 ("<të>"i))
-					 (1 ("<tjerë>"i) OR ("<tjera>"i))
-					 (-1 (NOUN gen_dat pl) OR (NOUN abl pl));
-SELECT (abl2) IF (0 ("<të>"i))
-					  (1 ("tjetër"i abl2));
-REMOVE (nom) IF (0 ("<të>"i))
-					 (1 ("tjetër"i pl abl) OR ("tjetër"i pl abl2) OR ("tjetër"i pl gen_dat));
-REMOVE (acc) IF (0 ("<të>"i))
-					 (1 ("tjetër"i pl abl) OR ("tjetër"i pl abl2) OR ("tjetër"i pl gen_dat));
+				 (-1 (NOUN abl2));
 REMOVE (abl2) IF (0 ("<të>"i))
-					  (1 ("tjetër"i pl abl) OR ("tjetër"i pl abl2) OR ("tjetër"i pl gen_dat));
-REMOVE (indef) IF (0 ("<tjerë>"i) OR ("<tjera>"i))
-					 	(-1 ("<të>"i))
-						(-2 (NOUN pl));
-					
-# Alb mund: particle vs. verb in aorist vs. noun (resolve in forms with "të", e.g. mund të shkoj, mundi të shpëtonte). Upd 18.05.2025
-SELECT (VB_PART) IF (0 ("<mund>"i))
-				    (1 ("<të>"i) OR ("<t>"i) OR ("<ta>"i))
-					 (NEGATE 2 (A) OR (NOUN));
-SELECT (VB_PART) IF (0 ("<mund>"i))
-				    (1 ("<t>"i))
-				    (2 ("<['’`´ʹʻʼʽ′’]>"r))
-					(NEGATE 3 (A) OR (NOUN));
-SELECT (V aor) IF (0 ("<mundi>"i))
-				  (1 ("<të>"i) OR ("<t>"i) OR ("<ta>"i))
-				  (2 (V));
-SELECT (V aor) IF (0 ("<mundi>"i))
-				  (1 ("<t>"i))
-				  (2 ("<['’`´ʹʻʼʽ′’]>"r))
-				  (3 (CLIT_PRO));
+				 	  (1 (NOUN nom) OR (NOUN acc) OR (NUM f nom) OR (NUM f acc))
+				 	  (NEGATE 1 (NOUN) - (A));
+REMOVE (abl) IF (0 ("<të>"i))
+				 	  (1 (NOUN nom) OR (NOUN acc) OR (NUM f nom) OR (NUM f acc))
+				 	  (NEGATE 1 (NOUN) - (A));
+REMOVE (gen_dat) IF (0 ("<të>"i))
+				 	  (1 (NOUN nom) OR (NOUN acc) OR (NUM f nom) OR (NUM f acc))
+				 	  (NEGATE 1 (NOUN) - (A));
+REMOVE (nom) IF (0 (NUM))
+					(-1 BOSPunct);
+REMOVE (acc) IF (0 (NUM))
+					(-1 BOSPunct);
+REMOVE (nom) IF (0 (NUM))
+			      (1 (NOUN pl));
+REMOVE (acc) IF (0 (NUM))
+			    	(1 (NOUN pl));
+REMOVE (nom) IF (0 ("<të>"i))
+					(-1 (NOUN gen_dat pl))
+					(1 (NOUN gen_dat def));
+REMOVE (acc) IF (0 ("<të>"i))
+					(-1 (NOUN gen_dat pl))
+					(1 (NOUN gen_dat def));
 
-# Alb do: future particle vs. verb.
-SELECT (VB_PART) IF (0 ("<do>"i))
-					(-1* (PRO 1 sg nom) BARRIER CLB)
-					(NEGATE -2 ("<nga>"i) OR ("<tek>"i) OR ("<te>"i))
-					(NEGATE 2 (sbjv 2 sg) OR (sbjv 3 sg));
-SELECT (VB_PART) IF (0 ("<do>"i))
-						 (1 (V 1) OR (V 2) OR (V 3));
-SELECT (VB_PART) IF (0 ("<do>"i))
-						 (2 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
-SELECT (VB_PART) IF (0 ("<do>"i))
-					(1 ("të"i))
-					(2 Clitics)
-					(3 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
-SELECT (VB_PART) IF (0 ("<do>"i))
-					(1 ("të"i))
-				   (2 ("na"i))
-					(3 ("<i>"i) OR ("<e>"i))
-					(4 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
-SELECT (VB_PART) IF (0 ("<do>"i))
-				   (1 ("na"i))
-					(2 ("<i>"i) OR ("<e>"i))
-					(3 (V pl) OR (V 1 sg ipf) OR (V 1 sg pass) OR (V 1 sg sbjv));
-SELECT (V) IF (0 ("<do>"i))
-		        (1 (CONJ))
-			     (NEGATE 1 ("<e>"i) OR ("<ja>"i));			
+# Contact vs. distant position of the article.
+REMOVE (dist) IF (0 (ART))
+				 (-1 (NOUN nom def) OR (NOUN acc def) OR (NOUN m sg gen_dat def));
+REMOVE (cont) IF (0 ("<të>"i))
+				    (-1 Poss)
+				    (1 (A) OR (NOUN gen_dat sg def) OR (NOUN gen_dat pl));
+REMOVE (cont) IF (0 ("<e>"i))
+			    	(-1 (NOUN nom sg f indef));
+SELECT (dist acc) IF (0 ("<të>"i))
+				     		(-1 (NOUN acc indef))
+							(-2 (PR with_acc))
+							(NEGATE 1 Weekdays);
+SELECT (dist acc) IF (0 ("<të>"i))
+				     		(-1 (NOUN acc indef))
+							(-2 ("<të>"i))
+							(-3 (PR with_acc));
+SELECT (dist acc) IF (0 ("<të>"i))
+				     		(1 (NOUN acc indef))
+							(-1 (PR with_acc));
 
-# Alb që: complementizer vs. particle. Upd 25.12.2025
-SELECT (CONJ) IF (0 ("<që>"i))
-				 (1 ("<të>"i) OR ("<ta>"i) OR ("<t>"i))
-				 (2 (V));				 
-REMOVE (PART) IF (0 ("<që>"i))
-				 	  (1 (V));	
-
-# Alb se: complementizer vs. pronoun. 02.01.2026
-SELECT (CONJ) IF (0 ("<se>"i))
-				 	  (1 Questions);
-
-# Alb më: particle before adverbs. 02.01.2026
-SELECT (PART) IF (0 ("<më>"i))
-				     (1 (ADV));	
-REMOVE (NOUN) IF (0 (ADV) - (NOUN))
-					  (-1 ("<më>"i));
-REMOVE (PR) IF (0 (ADV) - (PR))
-					(-1 ("<më>"i))
-					(NEGATE 1 (abl));
-
-# Alb po: particle when makes a sentence. 02.01.2026
-SELECT (PART) IF (0 ("<po>"i))
-				     (1 (".") OR ("?") OR ("!") OR (",") | BOS);	
-
-# Alb por: conjunction after punctuation marks. 02.01.2026
-SELECT (CONJ) IF (0 ("<por>"i))
-				     (-1 (".") OR ("?") OR ("!") OR (",") | BOS);	
-
-# Alb një: pronoun is certain constructions. 03.01.2026
-SELECT (PRO) IF (0 ("<një>"i))
-				 	(1 (PR))
-					(2 ("<një>"i));
-SELECT (PRO) IF (0 ("<një>"i))
-				 	(-1 (PR))
-					(-2 ("<një>"i));
-SELECT (PRO) IF (0 ("<një>"i))
-					(1 ("<nga>"i))
-					(2 ("<më>"i));
-
-SECTION    # Disambiguations in constructions
-# Disambiguation in constructions of the type "një libër të verdhë". 02.01.2026
-SELECT (acc) IF (0 (NOUN sg indef))
-					 (-1 ("<një>"i))
-					 (1 ("<të>"i))
-				    (2 (A));
-SELECT (acc m) IF (0 ("<të>"i))
-					  (-1 (NOUN m sg indef) OR (NOUN mf sg indef))
-					  (-2 ("<një>"i))
-				     (1 (A));
-SELECT (acc f) IF (0 ("<të>"i))
-					  (-1 (NOUN f sg indef))
-					  (-2 ("<një>"i))
-				     (1 (A));
-REMOVE (indef) IF (0 (A))
-						(-1 ("<të>"i))
-					  	(-2 (NOUN sg indef))
-					  	(-3 ("<një>"i));
-REMOVE (pl) IF (0 (A))
-					(-1 ("<të>"i))
-					(-2 (NOUN sg indef))
-					(-3 ("<një>"i));
-SELECT (f) IF (0 (A))
-					(-1 ("<të>"i))
-					(-2 (NOUN f sg indef))
-					(-3 ("<një>"i));
-SELECT (m) IF (0 (A))
-					(-1 ("<të>"i))
-					(-2 (NOUN m sg indef))
-					(-3 ("<një>"i));
-REMOVE (ptcp) IF (0 (A))
-					  (-1 ("<të>"i))
-					  (-2 (NOUN sg indef))
-					  (-3 ("<një>"i));
-
-# Disambiguation in constructions of the type "e kam të qartë", "sytë i kishte të fryrë".
-SELECT (ART acc sg dist) IF (0 ("<të>"i))
-				                (1 (A))
-					             (-1 ("kam"i))
-					             (-2 ("<e>"i));
-SELECT (ART acc pl dist) IF (0 ("<të>"i))
-				            (1 (A))
-					        (-1 ("kam"i))
-					        (-2 ("<i>"i));							
-SELECT (CLIT_PRO) IF (0 ("<e>"i))
-					 (1 ("kam"i))
-					 (2 ("<të>"i))
-					 (3 (A));
-SELECT (CLIT_PRO acc_3pl) IF (0 ("<i>"i))
-							 (1 ("kam"i))
-							 (2 ("<të>"i))
-							 (3 (A));
-SELECT (A sg) IF (-1 ("<të>"i))
-			  (-2 ("kam"i))
-			  (-3 ("<e>"i));
-SELECT (A pl) IF (-1 ("<të>"i))
-			  (-2 ("kam"i))
-			  (-3 ("<i>"i));
-REMOVE (A indef) IF (-1 ("<të>"i))
-					(-2 ("kam"i))
-					(-3 ("<e>"i) OR ("<i>"i));
-
-# Disambiguation of "në qoftë se". 02.01.2026
-SELECT (CONJ) IF (0 ("<në>"i))
-				(1 ("<qoftë>"i))
-				(2 ("<se>"i));
-SELECT (CONJ) IF (0 ("<qoftë>"i))
-				(-1 ("<në>"i))
-				(1 ("<se>"i));
-SELECT (CONJ) IF (0 ("<se>"i))
-				(-1 ("<qoftë>"i))
-				(-2 ("<në>"i));
-
-# Disambiguation of conditionals "po + Sbjv". 03.01.2026
-SELECT (CONJ) IF (0 ("<po>"i))
-						 (1 ("<të>"i) OR ("<ta>"i))
-						 (2 (V));
-SELECT (CONJ) IF (0 ("<po>"i))
-						 (1 ("të"i))
-						 (2 Clitics)
-						 (3 (V));
-SELECT (VB_PART) IF (0 ("<të>"i))
-						 (-1 ("<po>"i))
-						 (1 (V));
-
-# Disambiguation in constructions of the type "sa më parë". Upd 18.05.2025
-SELECT (ADV) IF (0 ("<parë>"i) OR ("<mirë>"i))
-				(-1 ("<më>"i))
-				(-2 ("<sa>"i));
-REMOVE (V) IF (0 ("<pak>"i))
-			  (-1 ("<më>"i))
-			  (-2 ("<sa>"i));
-REMOVE (NOUN) IF (0 ("<shumë>"i))
-				 (-1 ("<më>"i))
-				 (-2 ("<sa>"i));
-REMOVE (ADV) IF (0 ("<shumë>"i))
-				(1 (NOUN pl indef))
-				(-1 ("<më>"i))
-				(-2 ("<sa>"i));
-SELECT (PART) IF (0 ("<më>"i))
-				(1 ("<parë>"i) OR ("<mirë>"i) OR ("<pak>"i) OR ("<shumë>"i))
-				(-1 ("<sa>"i));
-SELECT (CONJ) IF (0 ("<sa>"i))
-				(1 ("<më>"i))
-				(2 ("<parë>"i) OR ("<mirë>"i) OR ("<pak>"i) OR ("<shumë>"i));
-
-SECTION    # Medial verbs
-# Merrem me is a medial verb. 02.01.2026
-SELECT (med) IF (0 ("marr"i pass))
-					(1 ("<me>"i));
-SELECT (med) IF (0 ("marr"i ptcp))
-					(-1 ("jam"i))
-					(1 ("<me>"i));
-
-# Duhet is a medial verb. 02.01.2026
-SELECT (med) IF (0 ("<duhet>"i))
-					 (1 (ptcp) OR ("<të>"i) OR ("<ta>"i) OR ("<t>"i));
-
+SECTION    # Derivation
 # Only use NMLZ derivation if word not already in the dictionary
 REMOVE (NOUN autoderiv) IF (0 (NOUN inanim) - (autoderiv)); 
