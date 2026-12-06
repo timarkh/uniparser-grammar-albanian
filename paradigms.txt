@@ -1,7 +1,6 @@
 -paradigm: unchangeable
  -flex: .
 
-
 -paradigm: adj-1-5
  -flex: <0>.
   gramm: m,sg
@@ -867,6 +866,40 @@
   gramm: f,pl,abl,def,nonst
  deriv-link: mos-A-1
  deriv-link: ri-A-1
+
+-paradigm: adj-1-2-a-dia-bpr
+ -flex: <0>.i
+  gramm: m,sg,nom,def
+ -flex: <0>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <0>.in
+  gramm: m,sg,acc,def
+ -flex: <0>.it
+  gramm: m,sg,abl,def
+ -flex: <0>.ë
+  gramm: f,sg,nom,def
+ -flex: <0>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <0>.ën
+  gramm: f,sg,acc,def
+ -flex: <0>.ës
+  gramm: f,sg,abl,def
+ -flex: <0>.it
+  gramm: m,pl,nom,def
+ -flex: <0>.ivet
+  gramm: m,pl,gen_dat,def
+ -flex: <0>.it
+  gramm: m,pl,acc,def
+ -flex: <0>.ivet
+  gramm: m,pl,abl,def
+ -flex: <0>.ët
+  gramm: f,pl,nom,def
+ -flex: <0>.ëvet
+  gramm: f,pl,gen_dat,def
+ -flex: <1>.ët
+  gramm: f,pl,acc,def
+ -flex: <1>.ëvet
+  gramm: f,pl,abl,def
 
 -paradigm: adj-1-3
  -flex: <0>.
@@ -2242,6 +2275,50 @@
  -flex: <4>.vet
   gramm: f,pl,abl,def,nonst
 
+-paradigm: vogël-dia-bpr
+ -flex: <0>.
+  gramm: m,sg
+ -flex: <0>.
+  gramm: f,sg
+ -flex: <3>.
+  gramm: m,pl
+ -flex: <4>.a
+  gramm: f,pl
+ -flex: <1>.i
+  gramm: m,sg,nom,def
+ -flex: <1>.it//<4>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <2>.në//<4>.in
+  gramm: m,sg,acc,def
+ -flex: <1>.it//<4>.it
+  gramm: m,sg,abl,def
+ -flex: <1>.a
+  gramm: f,sg,nom,def
+ -flex: <1>.ës//<2>.së//<6>.së
+  gramm: f,sg,gen_dat,def
+ -flex: <1>.ën//<2>.në//<4>.ën
+  gramm: f,sg,acc,def
+ -flex: <1>.ës//<2>.së//<6>.së
+  gramm: f,sg,abl,def
+ -flex: <5>.it
+  gramm: m,pl,nom,def
+ -flex: <4>.ëvet//<7>.evet
+  gramm: m,pl,gen_dat,def
+ -flex: <5>.it
+  gramm: m,pl,acc,def
+ -flex: <4>.ëvet//<7>.evet
+  gramm: m,pl,abl,def
+ -flex: <5>.at//<5>.ët
+  gramm: f,pl,nom,def
+ -flex: <4>.avet//<7>.avet
+  gramm: f,pl,gen_dat,def
+ -flex: <5>.at//<5>.ët
+  gramm: f,pl,acc,def
+ -flex: <4>.avet//<7>.avet
+  gramm: f,pl,abl,def
+ -flex: <2>.të
+  gramm: sg,loc,def
+
 -paradigm: zoti
  -flex: <0>.
   gramm: m,sg
@@ -3150,6 +3227,22 @@
  -flex: <1>.it
   gramm: sg,abl,def
 
+-paradigm: 1a-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <1>.i
+  gramm: sg,nom,def
+ -flex: <1>.it
+  gramm: sg,gen_dat,def
+ -flex: <1>.in
+  gramm: sg,acc,def
+ -flex: <1>.në
+  gramm: sg,acc,def
+ -flex: <1>.it
+  gramm: sg,abl,def
+ -flex: <1>.të//<1>.ët
+  gramm: sg,loc,def
+
 -paradigm: 1b
  -flex: <1>.
   gramm: sg,nom,indef
@@ -3167,10 +3260,26 @@
   gramm: sg,gen_dat,def
  -flex: <2>.in
   gramm: sg,acc,def
- -flex: <2>.inë
+ -flex: <2>.në//<2>.inë
   gramm: sg,acc,def,nonst
  -flex: <2>.it
   gramm: sg,abl,def
+
+-paradigm: 1b-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.i
+  gramm: sg,nom,def
+ -flex: <2>.it
+  gramm: sg,gen_dat,def
+ -flex: <2>.in
+  gramm: sg,acc,def
+ -flex: <1>.në
+  gramm: sg,acc,def
+ -flex: <2>.it
+  gramm: sg,abl,def
+ -flex: <1>.të
+  gramm: sg,loc,def
 
 -paradigm: 1c
  -flex: <1>.
@@ -3216,6 +3325,22 @@
  -flex: <1>.ut
   gramm: sg,abl,def
 
+-paradigm: 2a-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <1>.u
+  gramm: sg,nom,def
+ -flex: <1>.ut
+  gramm: sg,gen_dat,def
+ -flex: <1>.un
+  gramm: sg,acc,def
+ -flex: <1>.në
+  gramm: sg,acc,def
+ -flex: <1>.ut
+  gramm: sg,abl,def
+ -flex: <1>.të//<1>.ët
+  gramm: sg,loc,def
+
 -paradigm: 2b
  -flex: <1>.
   gramm: sg,nom,indef
@@ -3260,6 +3385,20 @@
  -flex: <2>.ës
   gramm: sg,abl,def
 
+-paradigm: 3a-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.a
+  gramm: sg,nom,def
+ -flex: <2>.ës
+  gramm: sg,gen_dat,def
+ -flex: <2>.ën
+  gramm: sg,acc,def
+ -flex: <2>.ës
+  gramm: sg,abl,def
+ -flex: <1>.t
+  gramm: sg,loc,def
+
 -paradigm: 3b
  -flex: <1>.
   gramm: sg,nom,indef
@@ -3282,6 +3421,22 @@
  -flex: <1>.s
   gramm: sg,abl,def
 
+-paradigm: 3b-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.
+  gramm: sg,indef
+ -flex: <3>.a
+  gramm: sg,nom,def
+ -flex: <1>.s
+  gramm: sg,gen_dat,def
+ -flex: <1>.n
+  gramm: sg,acc,def
+ -flex: <1>.s
+  gramm: sg,abl,def
+ -flex: <1>.t
+  gramm: sg,loc,def
+
 -paradigm: 3c
  -flex: <1>.
   gramm: sg,nom,indef
@@ -3301,6 +3456,20 @@
   gramm: sg,acc,def
  -flex: <1>.së
   gramm: sg,abl,def
+
+-paradigm: 3c-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.a
+  gramm: sg,nom,def
+ -flex: <1>.së
+  gramm: sg,gen_dat,def
+ -flex: <1>.në
+  gramm: sg,acc,def
+ -flex: <1>.së
+  gramm: sg,abl,def
+ -flex: <1>.të
+  gramm: sg,loc,def
 
 -paradigm: 3c-1
  -flex: <1>.
@@ -3350,6 +3519,20 @@
  -flex: <1>.së
   gramm: sg,abl,def
 
+-paradigm: 3d-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <1>.ja
+  gramm: sg,nom,def
+ -flex: <1>.së
+  gramm: sg,gen_dat,def
+ -flex: <1>.në
+  gramm: sg,acc,def
+ -flex: <1>.së
+  gramm: sg,abl,def
+ -flex: <1>.të
+  gramm: sg,loc,def
+
 -paradigm: 3e
  -flex: <1>.
   gramm: sg,nom,indef
@@ -3370,6 +3553,22 @@
  -flex: <1>.s
   gramm: sg,abl,def
 
+-paradigm: 3e-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.a
+  gramm: sg,nom,def 
+ -flex: <2>.u
+  gramm: sg,nom,def
+ -flex: <1>.s
+  gramm: sg,gen_dat,def
+ -flex: <1>.n
+  gramm: sg,acc,def
+ -flex: <1>.s
+  gramm: sg,abl,def
+ -flex: <1>.t
+  gramm: sg,loc,def
+
 -paradigm: 3f
  -flex: <1>.
   gramm: sg,nom,indef
@@ -3385,12 +3584,164 @@
   gramm: sg,nom,def
  -flex: <1>.ës
   gramm: sg,gen_dat,def
- -flex: <1>.ë
-  gramm: sg,acc,def,nonst
+ -flex: <1>.ën
+  gramm: sg,acc,def
  -flex: <1>.ës
   gramm: sg,abl,def
 
+-paradigm: 3f-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.ɨ//<2>.i
+  gramm: sg,nom,def
+ -flex: <2>.ës
+  gramm: sg,gen_dat,def
+ -flex: <2>.ën
+  gramm: sg,acc,def
+ -flex: <2>.ës
+  gramm: sg,abl,def
+
+-paradigm: 3g-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.a//<2>.u
+  gramm: sg,nom,def
+ -flex: <1>.ti//<2>.ti
+  gramm: sg,nom,def,poss_2sg
+ -flex: <1>.tɨ//<1>.të//<2>.tɨ//<2>.të
+  gramm: sg,nom,def,poss_2sg,georg
+ -flex: <2>.ui
+  gramm: sg,nom,def,poss_3sg
+ -flex: <1>.s
+  gramm: sg,gen_dat,def
+ -flex: <1>.sti
+  gramm: sg,gen_dat,def,poss_2sg
+ -flex: <1>.stɨ//<1>.stë
+  gramm: sg,gen_dat,def,poss_2sg,georg
+ -flex: <1>.si
+  gramm: sg,gen_dat,def,poss_3sg
+ -flex: <1>.sɨ//<1>.së
+  gramm: sg,gen_dat,def,poss_3sg,georg
+ -flex: <1>.n
+  gramm: sg,acc,def
+ -flex: <1>.nti
+  gramm: sg,acc,def,poss_2sg
+ -flex: <1>.ntɨ//<1>.ntë
+  gramm: sg,acc,def,poss_2sg,georg
+ -flex: <1>.ni
+  gramm: sg,acc,def,poss_3sg
+ -flex: <1>.nɨ//<1>.në
+  gramm: sg,acc,def,poss_3sg,georg
+ -flex: <1>.s
+  gramm: sg,abl,def
+ -flex: <1>.sti
+  gramm: sg,abl,def,poss_2sg
+ -flex: <1>.stɨ//<1>.stë
+  gramm: sg,abl,def,poss_2sg,georg
+ -flex: <1>.si
+  gramm: sg,abl,def,poss_3sg
+ -flex: <1>.sɨ//<1>.së
+  gramm: sg,abl,def,poss_3sg,georg
+
+-paradigm: 3h-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.i
+  gramm: sg,nom,def
+ -flex: <2>.ɨ
+  gramm: sg,nom,def,georg
+ -flex: <2>.ti
+  gramm: sg,nom,def,poss_2sg
+ -flex: <2>.tɨ//<2>.të
+  gramm: sg,nom,def,poss_2sg,georg
+ -flex: <2>.ei
+  gramm: sg,nom,def,poss_3sg
+ -flex: <2>.ɨi
+  gramm: sg,nom,def,poss_3sg,georg
+ -flex: <1>.s
+  gramm: sg,gen_dat,def
+ -flex: <1>.sti
+  gramm: sg,gen_dat,def,poss_2sg
+ -flex: <1>.stɨ//<1>.stë
+  gramm: sg,gen_dat,def,poss_2sg,georg
+ -flex: <1>.si
+  gramm: sg,gen_dat,def,poss_3sg
+ -flex: <1>.sɨ//<1>.së
+  gramm: sg,gen_dat,def,poss_3sg,georg
+ -flex: <1>.n
+  gramm: sg,acc,def
+ -flex: <1>.nti
+  gramm: sg,acc,def,poss_2sg
+ -flex: <1>.ntɨ//<1>.ntë
+  gramm: sg,acc,def,poss_2sg,georg
+ -flex: <1>.ni
+  gramm: sg,acc,def,poss_3sg
+ -flex: <1>.nɨ//<1>.në
+  gramm: sg,acc,def,poss_3sg,georg
+ -flex: <1>.s
+  gramm: sg,abl,def
+ -flex: <1>.sti
+  gramm: sg,abl,def,poss_2sg
+ -flex: <1>.stɨ//<1>.stë
+  gramm: sg,abl,def,poss_2sg,georg
+ -flex: <1>.si
+  gramm: sg,abl,def,poss_3sg
+ -flex: <1>.sɨ//<1>.së
+  gramm: sg,abl,def,poss_3sg,georg
+
+-paradigm: 3i-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
+ -flex: <2>.a
+  gramm: sg,nom,def
+ -flex: <2>.ti
+  gramm: sg,nom,def,poss_2sg
+ -flex: <2>.tɨ//<2>.të
+  gramm: sg,nom,def,poss_2sg,georg
+ -flex: <2>.i
+  gramm: sg,nom,def,poss_3sg
+ -flex: <2>.ɨ
+  gramm: sg,nom,def,poss_3sg,georg
+ -flex: <1>.s
+  gramm: sg,gen_dat,def
+ -flex: <1>.sti
+  gramm: sg,gen_dat,def,poss_2sg
+ -flex: <1>.stɨ//<1>.stë
+  gramm: sg,gen_dat,def,poss_2sg,georg
+ -flex: <1>.si
+  gramm: sg,gen_dat,def,poss_3sg
+ -flex: <1>.sɨ//<1>.së
+  gramm: sg,gen_dat,def,poss_3sg,georg
+ -flex: <1>.n
+  gramm: sg,acc,def
+ -flex: <1>.nti
+  gramm: sg,acc,def,poss_2sg
+ -flex: <1>.ntɨ//<1>.ntë
+  gramm: sg,acc,def,poss_2sg,georg
+ -flex: <1>.ni
+  gramm: sg,acc,def,poss_3sg
+ -flex: <1>.nɨ//<1>.në
+  gramm: sg,acc,def,poss_3sg,georg
+ -flex: <1>.s
+  gramm: sg,abl,def
+ -flex: <1>.sti
+  gramm: sg,abl,def,poss_2sg
+ -flex: <1>.stɨ//<1>.stë
+  gramm: sg,abl,def,poss_2sg,georg
+ -flex: <1>.si
+  gramm: sg,abl,def,poss_3sg
+ -flex: <1>.sɨ//<1>.së
+  gramm: sg,abl,def,poss_3sg,georg
+
 -paradigm: 4a
+ -flex: <1>.t
+  gramm: sg,nom,def
+ -flex: <1>.t
+  gramm: sg,acc,def
+
+-paradigm: 4a-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
  -flex: <1>.t
   gramm: sg,nom,def
  -flex: <1>.t
@@ -3403,6 +3754,14 @@
   gramm: sg,acc,def
 
 -paradigm: 4b
+ -flex: <1>.të
+  gramm: sg,nom,def
+ -flex: <1>.të
+  gramm: sg,acc,def
+
+-paradigm: 4b-dia-bpr
+ -flex: <1>.
+  gramm: sg,indef
  -flex: <1>.të
   gramm: sg,nom,def
  -flex: <1>.të
@@ -3612,6 +3971,18 @@
  -flex: <0>.shit
   gramm: pl,abl2,def,nonst
 
+-paradigm: 5a-dia-bpr
+ -flex: <0>.
+  gramm: pl,indef
+ -flex: <0>.t
+  gramm: pl,nom,def
+ -flex: <0>.vet//<0>.vat
+  gramm: pl,gen_dat,def
+ -flex: <0>.t
+  gramm: pl,acc,def
+ -flex: <0>.vet//<0>.vat
+  gramm: pl,abl,def
+
 -paradigm: 5a-1
  -flex: <1>.
   gramm: pl,nom,indef
@@ -3667,6 +4038,18 @@
   gramm: pl,abl,def,nonst
  -flex: <0>.shit
   gramm: pl,abl2,def,nonst
+
+-paradigm: 5b-dia-bpr
+ -flex: <0>.
+  gramm: pl,indef
+ -flex: <0>.të
+  gramm: pl,nom,def
+ -flex: <0>.vet//<0>.vat//<0>.ëvet//<0>.ëvat//<0>.evet//<0>.evat
+  gramm: pl,gen_dat,def
+ -flex: <0>.të
+  gramm: pl,acc,def
+ -flex: <0>.vet//<0>.vat//<0>.ëvet//<0>.ëvat//<0>.evet//<0>.evat
+  gramm: pl,abl,def
 
 -paradigm: 5c
  -flex: <0>.
@@ -3770,6 +4153,18 @@
  -flex: <0>.ëshit
   gramm: pl,abl2,def,nonst
 
+-paradigm: 5d-dia-bpr
+ -flex: <0>.
+  gramm: pl,indef
+ -flex: <0>.et
+  gramm: pl,nom,def
+ -flex: <0>.evet
+  gramm: pl,gen_dat,def
+ -flex: <0>.et
+  gramm: pl,acc,def
+ -flex: <0>.evet
+  gramm: pl,abl,def
+
 -paradigm: 5e
  -flex: <0>.
   gramm: pl,nom,indef
@@ -3795,6 +4190,18 @@
   gramm: pl,abl,def,nonst
  -flex: <0>.ëshit
   gramm: pl,abl2,def,nonst
+
+-paradigm: 5e-dia-bpr
+ -flex: <0>.
+  gramm: pl,indef
+ -flex: <0>.ët
+  gramm: pl,nom,def
+ -flex: <0>.ëvet
+  gramm: pl,gen_dat,def
+ -flex: <0>.ët
+  gramm: pl,acc,def
+ -flex: <0>.ëvet
+  gramm: pl,abl,def
 
 -paradigm: 5f
  -flex: <0>.et
@@ -4249,6 +4656,38 @@
  -flex: <9>.
   gramm: f,pl,abl,nonst
 
+-paradigm: dem-pro-sg-pl-dia-bpr
+ -flex: <0>.
+  gramm: m,sg,nom
+ -flex: <1>.
+  gramm: m,sg,gen_dat
+ -flex: <1>.
+  gramm: m,sg,acc,def
+ -flex: <1>.
+  gramm: m,sg,abl
+ -flex: <3>.
+  gramm: f,sg,nom
+ -flex: <4>.
+  gramm: f,sg,gen_dat
+ -flex: <4>.
+  gramm: f,sg,acc,def
+ -flex: <4>.
+  gramm: f,sg,abl
+ -flex: <2>.
+  gramm: sg,acc
+ -flex: <5>.
+  gramm: n,sg,nom
+ -flex: <5>.
+  gramm: n,sg,acc
+ -flex: <6>.
+  gramm: pl,nom
+ -flex: <7>.
+  gramm: pl,gen_dat
+ -flex: <6>.
+  gramm: pl,acc
+ -flex: <7>.
+  gramm: pl,abl
+
 -paradigm: poss-pro-1-sg
  -flex: <1>.
   gramm: m,sg,nom
@@ -4322,6 +4761,46 @@
   gramm: f,pl,abl,def
  -flex: <0>.avet
   gramm: f,pl,abl,def,nonst
+
+-paradigm: poss-pro-1-sg-dia-bpr
+ -flex: <0>.
+  gramm: m,sg,nom
+ -flex: <0>.i
+  gramm: m,sg,nom,def
+ -flex: <1>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <1>.in
+  gramm: m,sg,acc,def
+ -flex: <1>.it
+  gramm: m,sg,abl,def
+ -flex: <1>.it
+  gramm: m,pl,nom,def
+ -flex: <1>.ivet//<1>.ëvet
+  gramm: m,pl,gen_dat,def
+ -flex: <0>.it
+  gramm: m,pl,acc,def
+ -flex: <1>.ivet//<1>.ëvet
+  gramm: m,pl,abl,def
+ -flex: <0>.e
+  gramm: f,sg,nom
+ -flex: <0>.a//<0>.ja
+  gramm: f,sg,nom,def
+ -flex: <2>.es//<2>.jas
+  gramm: f,sg,gen_dat,def
+ -flex: <1>.en
+  gramm: f,sg,acc,def
+ -flex: <2>.es//<2>.jas
+  gramm: f,sg,abl,def
+ -flex: <1>.at//<1>.jat
+  gramm: f,pl,nom,def
+ -flex: <2>.avet//<2>.javet
+  gramm: f,pl,gen_dat,def
+ -flex: <0>.at//<1>.jat
+  gramm: f,pl,acc,def
+ -flex: <2>.avet//<2>.javet
+  gramm: f,pl,abl,def
+ -flex: <1>.it//<1>.ët//<1>.jat
+  gramm: sg,loc,def
 
 -paradigm: poss-pro-2-sg
  -flex: <1>.
@@ -4469,6 +4948,36 @@
  -flex: <1>.avet
   gramm: f,pl,abl,def,nonst
 
+-paradigm: poss-pro-1-pl-dia-bpr
+ -flex: <0>.ë
+  gramm: m,sg,nom
+ -flex: <0>.i
+  gramm: m,sg,nom,def
+ -flex: <2>.it//<3>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <2>.it//<3>.it
+  gramm: m,sg,abl,def
+ -flex: <1>.ë
+  gramm: f,sg,nom
+ -flex: <1>.a
+  gramm: f,sg,nom,def
+ -flex: <3>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <3>.ës
+  gramm: f,sg,abl,def
+ -flex: <5>.në
+  gramm: sg,acc,def
+ -flex: <5>.të
+  gramm: sg,loc,def
+ -flex: <4>.të//<4>.ët
+  gramm: pl,nom,def
+ -flex: <6>.avet
+  gramm: pl,gen_dat,def
+ -flex: <4>.të//<4>.ët
+  gramm: pl,acc,def
+ -flex: <6>.avet
+  gramm: pl,abl,def
+
 -paradigm: poss-pro-2-pl
  -flex: <2>.
   gramm: m,sg,nom
@@ -4542,6 +5051,38 @@
   gramm: f,pl,abl,def
  -flex: <1>.avet
   gramm: f,pl,abl,def,nonst
+
+-paradigm: poss-pro-2-pl-dia-bpr
+ -flex: <0>.ë
+  gramm: sg,nom
+ -flex: <0>.i
+  gramm: m,sg,nom,def
+ -flex: <1>.it//<2>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <1>.në//<3>.in//<3>.ën
+  gramm: sg,acc,def
+ -flex: <1>.it//<2>.it
+  gramm: m,sg,abl,def
+ -flex: <3>.ët//<3>.ë
+  gramm: sg,loc,def
+ -flex: <0>.a
+  gramm: f,sg,nom,def
+ -flex: <2>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <2>.ës
+  gramm: f,sg,abl,def
+ -flex: <3>.ë
+  gramm: pl,nom
+ -flex: <3>.ët
+  gramm: pl,nom,def
+ -flex: <1>.evet//<2>.evet//<1>.ëvet//<2>.ëvet//<1>.avet//<2>.avet
+  gramm: pl,gen_dat,def
+ -flex: <3>.ë
+  gramm: pl,acc
+ -flex: <3>.ët
+  gramm: pl,acc,def
+ -flex: <1>.evet//<2>.evet//<1>.ëvet//<2>.ëvet//<1>.avet//<2>.avet
+  gramm: pl,abl,def
 
 -paradigm: poss-pro-3-sg-m
  -flex: <0>.a
@@ -4634,6 +5175,36 @@
   gramm: f,pl,abl,def
  -flex: <0>.avet
   gramm: f,pl,abl,def,nonst
+
+-paradigm: poss-pro-3-sg-dia-bpr
+ -flex: <1>.
+  gramm: sg
+ -flex: <0>.i
+  gramm: m,sg,nom,def
+ -flex: <1>.a
+  gramm: f,sg,nom,def
+ -flex: <0>.t
+  gramm: sg,gen_dat,def
+ -flex: <1>.t
+  gramm: sg,gen_dat,def
+ -flex: <0>.në
+  gramm: sg,acc,def
+ -flex: <1>.në
+  gramm: sg,acc,def
+ -flex: <0>.t
+  gramm: sg,abl,def
+ -flex: <1>.t
+  gramm: sg,abl,def
+ -flex: <0>.të
+  gramm: sg,loc,def
+ -flex: <2>.të
+  gramm: pl,nom,def
+ -flex: <2>.vet
+  gramm: pl,gen_dat,def
+ -flex: <2>.të
+  gramm: pl,acc,def
+ -flex: <2>.vet
+  gramm: pl,abl,def
 
 -paradigm: poss-pro-3-pl
  -flex: <1>.i
@@ -4829,6 +5400,41 @@
   gramm: f,pl,abl
  -flex: <1>.avet
   gramm: f,pl,abl,def,nonst
+
+-paradigm: indef-pro-gjithë-dia-bpr
+ -flex: <1>.i//<1>.ë
+  gramm: m,sg,nom,def
+ -flex: <1>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <1>.in
+  gramm: m,sg,acc,def
+ -flex: <1>.it
+  gramm: m,sg,abl,def
+ -flex: <1>.a
+  gramm: f,sg,nom,def
+ -flex: <1>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <1>.ën
+  gramm: f,sg,acc,def
+ -flex: <1>.ës
+  gramm: f,sg,abl,def
+ -flex: <0>.t
+  gramm: m,pl,nom,def
+ -flex: <0>.vet
+  gramm: m,pl,gen_dat,def
+ -flex: <0>.t
+  gramm: m,pl,acc,def
+ -flex: <0>.vet
+  gramm: m,pl,abl,def
+ -flex: <1>.at
+  gramm: f,pl,nom,def
+ -flex: <1>.avet
+  gramm: f,pl,gen_dat,def
+ -flex: <1>.at
+  gramm: f,pl,acc,def
+ -flex: <1>.avet
+  gramm: f,pl,abl,def
+
 -paradigm: dem-pro-tillë
  -flex: <0>.
   gramm: m,sg
@@ -4914,6 +5520,21 @@
   gramm: f,pl,abl,def
  -flex: <1>.avet
   gramm: f,pl,abl,def,nonst
+-paradigm: dem-pro-tillë-dia-bpr
+ -flex: <0>//<0>.i
+  gramm: m,sg,nom
+ -flex: <0>.a//<0>.ë
+  gramm: f,sg,nom
+ -flex: <1>.//<1>.ë
+  gramm: m,sg
+ -flex: <1>.ë
+  gramm: f,sg
+ -flex: <1>.
+  gramm: n,sg
+ -flex: <1>.
+  gramm: m,pl
+ -flex: <1>.a
+  gramm: f,pl
 -paradigm: dem-pro-cili
  -flex: <0>.i
   gramm: m,sg,nom,def
@@ -5055,6 +5676,102 @@
  -flex: <1>.avet
   gramm: f,pl,abl,def,nonst
 
+-paradigm: indef-pro-tjetër-dia-bpr
+ -flex: <0>.
+  gramm: sg
+ -flex: <1>.i
+  gramm: m,sg,nom,def
+ -flex: <2>.i
+  gramm: m,sg,nom,def
+ -flex: <1>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <2>.it
+  gramm: m,sg,gen_dat,def
+ -flex: <1>.in
+  gramm: m,sg,acc,def
+ -flex: <2>.in
+  gramm: m,sg,acc,def
+ -flex: <1>.it
+  gramm: m,sg,abl,def
+ -flex: <2>.it
+  gramm: m,sg,abl,def
+ -flex: <1>.a
+  gramm: f,sg,nom,def
+ -flex: <2>.a
+  gramm: f,sg,nom,def
+ -flex: <1>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <2>.ës
+  gramm: f,sg,gen_dat,def
+ -flex: <1>.ën
+  gramm: f,sg,acc,def
+ -flex: <2>.ën
+  gramm: f,sg,acc,def
+ -flex: <1>.ës
+  gramm: f,sg,abl,def
+ -flex: <2>.ës
+  gramm: f,sg,abl,def
+ -flex: <0>.në
+  gramm: sg,acc,def
+ -flex: <0>.të
+  gramm: sg,loc,def
+ -flex: <1>.ët
+  gramm: m,pl,nom,def
+ -flex: <0>.vet
+  gramm: m,pl,gen_dat,def
+ -flex: <1>.ët
+  gramm: m,pl,acc,def
+ -flex: <0>.vet
+  gramm: m,pl,abl,def
+ -flex: <1>.at
+  gramm: f,pl,nom,def
+ -flex: <1>.avet
+  gramm: f,pl,gen_dat,def
+ -flex: <1>.at
+  gramm: f,pl,acc,def
+ -flex: <1>.avet
+  gramm: f,pl,abl,def
+
+-paradigm: recp-indef-pro-dia-bpr
+ -flex: <0>.
+  gramm: sg,nom,indef
+ -flex: <0>.i
+  gramm: sg,m,nom,def
+ -flex: <0>.a
+  gramm: sg,f,nom,def
+ -flex: <0>.të
+  gramm: sg,m,gen_dat,def
+ -flex: <0>.së
+  gramm: sg,f,gen_dat,def
+ -flex: <0>.në
+  gramm: sg,acc,def
+ -flex: <0>.të
+  gramm: sg,m,abl,def
+ -flex: <0>.së
+  gramm: sg,f,abl,def
+ -flex: <0>.të
+  gramm: sg,loc,def
+
+-paradigm: recp-indef-pro-2-dia-bpr
+ -flex: <0>.
+  gramm: sg,nom,indef
+ -flex: <0>.i
+  gramm: sg,m,nom,def
+ -flex: <0>.a
+  gramm: sg,f,nom,def
+ -flex: <0>.it
+  gramm: sg,m,gen_dat,def
+ -flex: <0>.ës//<0>.ësë
+  gramm: sg,f,gen_dat,def
+ -flex: <0>.në
+  gramm: sg,acc,def
+ -flex: <0>.it
+  gramm: sg,m,abl,def
+ -flex: <0>.ës//<0>.ësë
+  gramm: sg,f,abl,def
+ -flex: <0>.të
+  gramm: sg,loc,def
+
 -paradigm: recp-indef-pro-m-1
  -flex: <0>.u
   gramm: sg,nom
@@ -5084,6 +5801,8 @@
   gramm: sg,acc
  -flex: <0>.inë
   gramm: sg,acc,nonst
+ -flex: <0>.në
+  gramm: sg,acc,nonst
  -flex: <0>.it
   gramm: sg,abl
 
@@ -5097,6 +5816,8 @@
  -flex: <0>.ën
   gramm: sg,acc
  -flex: <0>.ënë
+  gramm: sg,acc,nonst
+ -flex: <0>.në
   gramm: sg,acc,nonst
  -flex: <0>.ës
   gramm: sg,abl
@@ -5132,7 +5853,9 @@
   gramm: 1,sg,pres,ind,act,nonst
  -flex: .ënj
   gramm: 1,sg,pres,ind,act,nonst
-
+-paradigm: pres-ind-act-1-sg-a-dia-bpr
+ -flex: .n
+  gramm: 1,sg,pres,ind,act
 -paradigm: pres-ind-act-1-sg-b
  -flex: .
   gramm: 1,sg,pres,ind,act
@@ -5142,7 +5865,6 @@
   gramm: 2,sg,pres,ind,act
  -flex: .n
   gramm: 3,sg,pres,ind,act
-
 -paradigm: pres-ind-act-2-3-sg-b
  -flex: .
   gramm: 2,sg,pres,ind,act
@@ -5152,13 +5874,20 @@
 -paradigm: pres-ind-act-2-pl
  -flex: .ni
   gramm: 2,pl,pres,ind,act
+-paradigm: pres-ind-act-2-pl-dia-bpr
+ -flex: .ni//.jni
+  gramm: 2,pl,pres,ind,act
 
 -paradigm: pres-ind-act-1-3-pl-a
  -flex: .jmë
   gramm: 1,pl,pres,ind,act
  -flex: .jnë
   gramm: 3,pl,pres,ind,act
-
+-paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+ -flex: .nëm
+  gramm: 1,pl,pres,ind,act
+ -flex: .nnë
+  gramm: 3,pl,pres,ind,act
 -paradigm: pres-ind-act-1-3-pl-a-nonst
  -flex: .jm
   gramm: 1,pl,pres,ind,act,nonst
@@ -5172,29 +5901,33 @@
   gramm: 3,pl,pres,ind,act,nonst
  -flex: .ënjënë
   gramm: 3,pl,pres,ind,act,nonst
-
 -paradigm: pres-ind-act-1-3-pl-b
  -flex: .më
   gramm: 1,pl,pres,ind,act
  -flex: .në
   gramm: 3,pl,pres,ind,act
-
 -paradigm: pres-ind-act-1-3-pl-b-old
  -flex: .ëmë
   gramm: 1,pl,pres,ind,act
  -flex: .ënë
   gramm: 3,pl,pres,ind,act
-
 -paradigm: pres-ind-act-1-3-pl-c
  -flex: .m
   gramm: 1,pl,pres,ind,act
  -flex: .n
   gramm: 3,pl,pres,ind,act
-
 -paradigm: pres-ind-act-1-3-pl-d
  -flex: .im
   gramm: 1,pl,pres,ind,act
  -flex: .in
+  gramm: 3,pl,pres,ind,act
+-paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+ -flex: .ëm
+  gramm: 1,pl,pres,ind,act
+ -flex: .ën
+  gramm: 3,pl,pres,ind,act
+-paradigm: pres-ind-act-3-pl-dia-bpr
+ -flex: .innë//.ënnë
   gramm: 3,pl,pres,ind,act
 
 -paradigm: pres-ind-pass
@@ -5216,9 +5949,23 @@
   gramm: 3,pl,pres,ind,pass
  -flex: .enë
   gramm: 3,pl,pres,ind,pass,nonst
+-paradigm: pres-ind-pass-dia-bpr
+ -flex: .em
+  gramm: 1,sg,pres,ind,pass
+ -flex: .esh
+  gramm: 2,sg,pres,ind,pass
+ -flex: .et//.at
+  gramm: 3,sg,pres,ind,pass
+ -flex: .emi
+  gramm: 1,pl,pres,ind,pass
+ -flex: .eni
+  gramm: 2,pl,pres,ind,pass
+ -flex: .en
+  gramm: 3,pl,pres,ind,pass
 -paradigm: pres-ind-pass-old
  -flex: .m
   gramm: 1,sg,pres,ind,pass
+
 -paradigm: ipf-ind-act-a
  -flex: .ja
   gramm: 1,sg,ipf,ind,act
@@ -5232,7 +5979,19 @@
   gramm: 2,pl,ipf,ind,act
  -flex: .nin
   gramm: 3,pl,ipf,ind,act
-
+-paradigm: ipf-ind-act-a-dia-bpr
+ -flex: .na//.jna
+  gramm: 1,sg,ipf,ind,act
+ -flex: .ne//.jne
+  gramm: 2,sg,ipf,ind,act
+ -flex: .nij//.nëj//.jnij//.jni
+  gramm: 3,sg,ipf,ind,act
+ -flex: .nim//.jim
+  gramm: 1,pl,ipf,ind,act
+ -flex: .nit//.jit
+  gramm: 2,pl,ipf,ind,act
+ -flex: .nin//.jin//.nën
+  gramm: 3,pl,ipf,ind,act
 -paradigm: ipf-ind-act-nonst
  -flex: .nja//.njam
   gramm: 1,sg,ipf,ind,act,nonst
@@ -5250,7 +6009,6 @@
   gramm: 2,pl,ipf,ind,act,nonst
  -flex: .jin
   gramm: 3,pl,ipf,ind,act,nonst
-
 -paradigm: ipf-ind-act-a-nonst,Gheg
  -flex: .jsha
   gramm: 1,sg,ipf,ind,act,nonst
@@ -5279,7 +6037,19 @@
   gramm: 2,pl,ipf,ind,act
  -flex: .nin
   gramm: 3,pl,ipf,ind,act
-
+-paradigm: ipf-ind-act-b-dia-bpr
+ -flex: .ne//.na
+  gramm: 1,sg,ipf,ind,act
+ -flex: .ne//.na
+  gramm: 2,sg,ipf,ind,act
+ -flex: .nij//.nëj.//.ni
+  gramm: 3,sg,ipf,ind,act
+ -flex: .im//.nim
+  gramm: 1,pl,ipf,ind,act
+ -flex: .it.//.nit
+  gramm: 2,pl,ipf,ind,act
+ -flex: .in//.nin
+  gramm: 3,pl,ipf,ind,act
 -paradigm: ipf-ind-act-b-nonst,Gheg
  -flex: .sha
   gramm: 1,sg,ipf,ind,act,nonst
@@ -5328,7 +6098,6 @@
   gramm: 2,pl,ipf,ind,pass
  -flex: .eshin
   gramm: 3,pl,ipf,ind,pass
-
 -paradigm: ipf-ind-dep
  -flex: .esha
   gramm: 1,sg,ipf,ind,act
@@ -5342,6 +6111,19 @@
   gramm: 2,pl,ipf,ind,act
  -flex: .eshin
   gramm: 3,pl,ipf,ind,act
+-paradigm: ipf-ind-pass-dia-bpr
+ -flex: .esha//.isha//.ishë//.ishi
+  gramm: 1,sg,ipf,ind,pass
+ -flex: .eshe//.ishe.//.ishë//.ishi
+  gramm: 2,sg,ipf,ind,pass
+ -flex: .ej//.esh//.ij.//.ish//.aj//.ëj
+  gramm: 3,sg,ipf,ind,pass
+ -flex: .eshim//.ishim//.ëshim
+  gramm: 1,pl,ipf,ind,pass
+ -flex: .eshit//.ishit//.ëshit
+  gramm: 2,pl,ipf,ind,pass
+ -flex: .eshin//.ishin//.ëshin
+  gramm: 3,pl,ipf,ind,pass
 
 -paradigm: ptcp-1
  -flex: .rë
@@ -5353,7 +6135,6 @@
   gramm: ptcp
  -flex: .rë
   gramm: ptcp,nonst
-  
 -paradigm: ptcp-3
  -flex: .ur
   gramm: ptcp
@@ -5365,7 +6146,6 @@
   gramm: ptcp,nonst,Gheg
  -flex: .ë
   gramm: ptcp,nonst,Gheg
-
 -paradigm: ptcp-4
  -flex: .ë
   gramm: ptcp
@@ -5382,6 +6162,7 @@
   gramm: ptcp,nonst,Gheg
  -flex: .mun
   gramm: ptcp,nonst,Gheg
+
 -paradigm: pres-adm-act
  -flex: .kam
   gramm: 1,sg,pres,adm,act
@@ -5393,8 +6174,19 @@
   gramm: 1,pl,pres,adm,act
  -flex: .keni
   gramm: 2,pl,pres,adm,act
- -flex: .ki
-  gramm: 2,pl,pres,adm,act,nonst
+ -flex: .kan
+  gramm: 3,pl,pres,adm,act
+-paradigm: pres-adm-act-dia-bpr
+ -flex: .kam
+  gramm: 1,sg,pres,adm,act
+ -flex: .ke
+  gramm: 2,sg,pres,adm,act
+ -flex: .ka
+  gramm: 3,sg,pres,adm,act
+ -flex: .kemi//.kimi
+  gramm: 1,pl,pres,adm,act
+ -flex: .keni//.kini
+  gramm: 2,pl,pres,adm,act
  -flex: .kan
   gramm: 3,pl,pres,adm,act
 -paradigm: pres-adm-act-nonst
@@ -5408,8 +6200,11 @@
   gramm: 1,pl,pres,adm,act,nonst
  -flex: .kërkeni
   gramm: 2,pl,pres,adm,act,nonst
+ -flex: .ki
+  gramm: 2,pl,pres,adm,act,nonst
  -flex: .kërkan
   gramm: 3,pl,pres,adm,act,nonst
+
 -paradigm: ipf-adm-act
  -flex: .kësha
   gramm: 1,sg,ipf,adm,act
@@ -5435,7 +6230,19 @@
   gramm: 2,pl,ipf,adm,act,nonst
  -flex: .kishin//.keshin
   gramm: 3,pl,ipf,adm,act,nonst
-
+-paradigm: ipf-adm-act-dia-bpr
+ -flex: .kësha//.kisha//.kesha//.kishna
+  gramm: 1,sg,ipf,adm,act
+ -flex: .këshe//.kishe//.keshe
+  gramm: 2,sg,ipf,adm,act
+ -flex: .kësh//.kish//.kesh.//.këshi
+  gramm: 3,sg,ipf,adm,act
+ -flex: .këshim//.kishim//.keshim
+  gramm: 1,pl,ipf,adm,act
+ -flex: .këshit//.kishit//.keshit
+  gramm: 2,pl,ipf,adm,act
+ -flex: .këshin//.kishin//.keshin
+  gramm: 3,pl,ipf,adm,act
 -paradigm: ipf-adm-act-nonst,Gheg
  -flex: .këshem//.kshem
   gramm: 1,sg,ipf,adm,act,nonst
@@ -5455,24 +6262,38 @@
   gramm: 1,sg,aor,ind,act
  -flex: .e
   gramm: 2,sg,aor,ind,act
-
+-paradigm: aor-ind-act-1-2-sg-dia-bpr
+ -flex: .a//.e
+  gramm: 1,sg,aor,ind,act
+ -flex: .a//.e
+  gramm: 2,sg,aor,ind,act
 -paradigm: aor-ind-act-1-2-sg-b
  -flex: .shë
   gramm: 1,sg,aor,ind,act
  -flex: .
   gramm: 2,sg,aor,ind,act
+-paradigm: aor-ind-act-1-2-sg-b-dia-bpr
+ -flex: .shë//.shi
+  gramm: 1,sg,aor,ind,act
+ -flex: .shë//.shi
+  gramm: 2,sg,aor,ind,act
 
 -paradigm: aor-ind-act-3-sg-a
  -flex: .i
   gramm: 3,sg,aor,ind,act
-
 -paradigm: aor-ind-act-3-sg-b
  -flex: .u
   gramm: 3,sg,aor,ind,act
-
 -paradigm: aor-ind-act-3-sg-c
  -flex: .j
   gramm: 3,sg,aor,ind,act,nonst
+-paradigm: aor-ind-act-3-sg-a-dia-bpr
+ -flex: .i//.ë
+  gramm: 3,sg,aor,ind,act
+-paradigm: aor-ind-act-3-sg-b-dia-bpr
+ -flex: .
+  gramm: 3,sg,aor,ind,act
+
 -paradigm: aor-ind-act-1-3-sg
  -flex: .shë
   gramm: 1,sg,aor,ind,act
@@ -5496,7 +6317,6 @@
   gramm: 3,pl,aor,ind,act
  -flex: .n
   gramm: 3,pl,aor,ind,act,nonst
-
 -paradigm: aor-ind-act-pl-old
  -flex: .ëshimë
   gramm: 1,pl,aor,ind,act
@@ -5504,7 +6324,6 @@
   gramm: 2,pl,aor,ind,act
  -flex: .ëshinë
   gramm: 3,pl,aor,ind,act
-
 -paradigm: aor-ind-act-pl-b
  -flex: .m
   gramm: 1,pl,aor,ind,act
@@ -5512,9 +6331,23 @@
   gramm: 2,pl,aor,ind,act
  -flex: .n
   gramm: 3,pl,aor,ind,act
+-paradigm: aor-ind-act-pl-b-dia-bpr
+ -flex: .ëm//.im
+  gramm: 1,pl,aor,ind,act
+ -flex: .ët//.it
+  gramm: 2,pl,aor,ind,act
+ -flex: .ën//.in
+  gramm: 3,pl,aor,ind,act
 
 -paradigm: aor-ind-pass
  -flex: .
+  gramm: 3,sg,aor,ind,pass
+-paradigm: aor-ind-pass-sg-dia-bpr
+ -flex: .shë//.shi
+  gramm: 1,sg,aor,ind,pass
+ -flex: .shë//.shi
+  gramm: 2,sg,aor,ind,pass
+ -flex: .shë//.shi
   gramm: 3,sg,aor,ind,pass
 
 -paradigm: aor-ind-dep
@@ -5572,6 +6405,9 @@
 -paradigm: pres-sbjv-act-2-sg
  -flex: .sh
   gramm: 2,sg,pres,sbjv,act
+-paradigm: pres-sbjv-act-2-sg-dia-bpr
+ -flex: .nësh
+  gramm: 2,sg,pres,sbjv,act
 -paradigm: pres-sbjv-act-2-sg-old
  -flex: .jsh
   gramm: 2,sg,pres,sbjv,act
@@ -5580,19 +6416,29 @@
 -paradigm: pres-sbjv-act-2-sg-old-1
  -flex: .ç
   gramm: 2,sg,pres,sbjv,act
+
 -paradigm: pres-sbjv-act-3-sg-a
  -flex: .jë
   gramm: 3,sg,pres,sbjv,act
  -flex: .një
   gramm: 3,sg,pres,sbjv,act
+-paradigm: pres-sbjv-act-3-sg-a-dia-bpr
+ -flex: .në
+  gramm: 3,sg,pres,sbjv,act
 -paradigm: pres-sbjv-act-3-sg-b
  -flex: .ë
+  gramm: 3,sg,pres,sbjv,act
+-paradigm: pres-sbjv-act-3-sg-b-dia-bpr
+ -flex: .rë
   gramm: 3,sg,pres,sbjv,act
 -paradigm: pres-sbjv-act-3-sg-b-old
  -flex: .e
   gramm: 3,sg,pres,sbjv,act
 -paradigm: pres-sbjv-act-3-sg-c
  -flex: .
+  gramm: 3,sg,pres,sbjv,act
+-paradigm: pres-sbjv-act-3-sg-c-dia-bpr
+ -flex: .i
   gramm: 3,sg,pres,sbjv,act
 
 -paradigm: imper-act-sg-a
@@ -5610,13 +6456,15 @@
  -flex: .<.>
   gramm: 2,sg,imp,act
   paradigm: IO_clitics_vowel_final
-
 -paradigm: imper-act-sg-b-consonant
  -flex: .
   gramm: 2,sg,imp,act
  -flex: .<.>
   gramm: 2,sg,imp,act
   paradigm: IO_clitics_consonant_final
+-paradigm: imper-act-sg-a-dia-bpr
+ -flex: .j//.
+  gramm: 2,sg,imp,act
 
 -paradigm: imper-act-pl-vowel
  -flex: .ni
@@ -5624,11 +6472,13 @@
  -flex: .<.>ni
   gramm: 2,pl,imp,act
   paradigm: IO_clitics_vowel
-
 -paradigm: imper-act-pl-consonant
  -flex: .<.>ni
   gramm: 2,pl,imp,act
   paradigm: IO_clitics_consonant
+-paradigm: imper-act-pl-dia-bpr
+ -flex: .ni//.jni
+  gramm: 2,pl,imp,act
 
 -paradigm: imper-pass-sg
  -flex: .u
@@ -5643,7 +6493,6 @@
   gramm: 2,sg,imp,act
  -flex: .ni
   gramm: 2,pl,imp,act
-
 -paradigm: imper-dep-2
  -flex: .u
   gramm: 2,sg,imp,act
@@ -5800,6 +6649,43 @@
   gramm: nonst
   paradigm: aor-ind-act-3-sg-a
 
+-paradigm: laj-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-a-dia-bpr
+  paradigm: pres-ind-act-2-3-sg-a
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-c-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <0>.v<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.w<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+
 -paradigm: laj-1
  -flex: <0>.<.>
   gramm: 
@@ -5864,6 +6750,58 @@
   paradigm: imper-act-pl-vowel
  -flex: <2>.h<.>
   gramm: 
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+
+-paradigm: blej-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+  paradigm: aor-ind-act-pl-a
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: aor-ind-pass
+ -flex: <0>.v<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.w<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.jt<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: imper-act-sg
+  paradigm: imper-act-pl
+ -flex: <2>.<.>
+  paradigm: aor-ind-pass-sg-dia-bpr
+ -flex: <2>.h<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <2>.n<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
+ -flex: <2>.γ<.>
+  gramm: priaz
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
   paradigm: imper-pass-sg
   paradigm: imper-pass-pl
 
@@ -5935,6 +6873,44 @@
   paradigm: ipf-adm-act
  deriv-link: N-im
 
+-paradigm: lexoj-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-a-dia-bpr
+  paradigm: pres-ind-act-2-3-sg-a
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-a-dia-bpr
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: imper-act-sg-a-dia-bpr
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.n<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-b-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <2>.<.>
+  gramm: aor-ind-pass-sg-dia-bpr
+
 -paradigm: lexoj-1
  -flex: <0>.<.>
   gramm: 
@@ -5978,6 +6954,31 @@
   paradigm: pres-adm-act
   paradigm: pres-adm-act-nonst
   paradigm: ipf-adm-act
+
+-paradigm: lexoj-dia-bpr
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.n<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <2>.<.>
+  gramm: aor-ind-pass-sg-dia-bpr
+
 -paradigm: kthej
  -flex: <0>.<.>
   gramm: 
@@ -6262,6 +7263,50 @@
  -flex: <1>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: arrij-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-a-dia-bpr
+  paradigm: pres-ind-act-2-3-sg-a
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-a-dia-bpr
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+  paradigm: imper-act-sg-a-dia-bpr
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.n<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.v<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.w<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-b-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+
 -paradigm: arrij-1
  -flex: <0>.h<.>
   gramm: 
@@ -6703,6 +7748,33 @@
   paradigm: aor-ind-act-1-2-sg
   paradigm: aor-ind-act-3-sg-a
 
+-paradigm: bëj-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-a-dia-bpr
+  paradigm: pres-ind-act-2-3-sg-a
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass-sg-dia-bpr
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-a-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-act-sg-a-dia-bpr
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <0>.n<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+
 -paradigm: bëj-1
  -flex: <0>.<.>
   gramm: 
@@ -6723,6 +7795,20 @@
  -flex: <1>.<.>
   gramm: 
   paradigm: aor-ind-act-1-2-sg
+
+-paradigm: bëj-1-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass-sg-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <0>.n<.>
+  gramm: 
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
 
 -paradigm: vij
  -flex: <0>.<.>
@@ -6767,6 +7853,35 @@
   gramm: 
   paradigm: imper-act-sg-b-vowel
   paradigm: imper-act-pl-vowel
+
+-paradigm: vij
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-a-dia-bpr
+  paradigm: pres-ind-act-2-3-sg-a
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-a
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-a-dia-bpr
+ -flex: <1>.<.>
+  gramm:
+  paradigm: pres-adm-act
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <2>.<.>
+  gramm:
+  paradigm: aor-ind-act-1-2-sg
+ -flex: <3>.<.>
+  gramm:
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+ -flex: <5>.<.>
+  gramm: 
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
 
 -paradigm: hap
  -flex: <0>.<.>
@@ -6813,6 +7928,33 @@
   gramm: nonst
   paradigm: aor-ind-act-pl-b
 
+-paradigm: hap-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-ind-act-3-pl-dia-bpr
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-a
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+
 -paradigm: hap-1
  -flex: <0>.<.>
   gramm: 
@@ -6831,6 +7973,18 @@
  -flex: <1>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: hap-1-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass-sg-dia-bpr
+  paradigm: aor-ind-pass
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
 
 -paradigm: beh
  -flex: <0>.<.>
@@ -6871,6 +8025,33 @@
  -flex: <1>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: beh-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: ptcp-3
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+
 -paradigm: beh-1
  -flex: <0>.<.>
   gramm: 
@@ -6889,6 +8070,31 @@
  -flex: <1>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: beh-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+  paradigm: aor-ind-act-pl-a
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+
 -paradigm: heq
  -flex: <0>.<.>
   gramm: 
@@ -6926,6 +8132,41 @@
  -flex: <2>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: heq-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-act-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-a
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-pass
 
 -paradigm: heq-1
  -flex: <0>.<.>
@@ -6992,6 +8233,38 @@
  -flex: <3>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: vjel-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-d
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+
 -paradigm: vjel-1
  -flex: <0>.<.>
   gramm: 
@@ -7020,6 +8293,7 @@
  -flex: <3>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
 -paradigm: dal
  -flex: <0>.<.>
   gramm: 
@@ -7061,6 +8335,40 @@
   gramm: 
   paradigm: aor-ind-act-pl-a
   paradigm: aor-ind-pass
+
+-paradigm: dal-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-sbjv-act-3-sg-c-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: aor-ind-pass-sg-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
 
 -paradigm: prier
  -flex: <0>.<.>
@@ -7107,6 +8415,35 @@
  -flex: <3>.<.>
   gramm: 
   paradigm: aor-ind-pass
+
+-paradigm: prier-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-pass
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+ -flex: <3>.<.>
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
 
 -paradigm: fsheh
  -flex: <0>.<.>
@@ -7167,6 +8504,7 @@
   paradigm: ipf-ind-pass
   paradigm: imper-pass-sg
   paradigm: imper-pass-pl
+
 -paradigm: zhvesh
  -flex: <0>.<.>
   gramm: 
@@ -7203,6 +8541,33 @@
   paradigm: ipf-ind-act-b-nonst,Gheg
   paradigm: pres-ind-pass
   paradigm: ipf-ind-pass
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+
+-paradigm: zhvesh-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-d
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-pass
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: aor-ind-act-pl-a
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
   paradigm: imper-act-sg-b-consonant
   paradigm: imper-act-pl-consonant
   paradigm: imper-pass-sg
@@ -7270,6 +8635,35 @@
  -flex: <3>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: njoh-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a
+  paradigm: aor-ind-act-pl-a
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: ptcp-3
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+
 -paradigm: njoh-1
  -flex: <0>.<.>
   gramm: 
@@ -7296,6 +8690,37 @@
  -flex: <3>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: rrah-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+  paradigm: aor-ind-act-pl-a
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: ipf-ind-act-b-dia-bpr
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-b-dia-bpr
+
 -paradigm: mat
  -flex: <0>.<.>
   gramm: 
@@ -7389,6 +8814,38 @@
  -flex: <3>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: pres-wait-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <3>.<.>
+  gramm: ipf-ind-act-b-dia-bpr
+
 -paradigm: pres-wait-1
  -flex: <3>.<.>
   gramm: 
@@ -7452,6 +8909,36 @@
   paradigm: ipf-adm-act
   paradigm: ipf-adm-act-nonst,Gheg
 
+-paradigm: vdes
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: ptcp-3
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-pl-a
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+
 -paradigm: marr
  -flex: <0>.<.>
   gramm: 
@@ -7509,6 +8996,42 @@
  -flex: <4>.ti<.>
   gramm: nonst
   paradigm: aor-ind-act-pl-b
+
+-paradigm: marr-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass
+  paradigm: imper-act-sg-b-consonant
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-pl-a
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass
+  paradigm: imper-act-pl-consonant
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+ -flex: <4>.<.>
+  gramm:
+  paradigm: aor-ind-pass
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+
 -paradigm: marr-1
  -flex: <0>.<.>
   gramm: 
@@ -7546,6 +9069,7 @@
  -flex: <4>.ti<.>
   gramm: nonst
   paradigm: aor-ind-act-pl-b
+
 -paradigm: humbas
  -flex: <0>.<.>
   gramm: 
@@ -7584,6 +9108,34 @@
  -flex: <3>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: humbas
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: imper-act-pl-consonant
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
 
 -paradigm: flas
  -flex: <0>.<.>
@@ -7627,6 +9179,7 @@
  -flex: <5>.<.>
   gramm: nonst
   paradigm: ptcp-3
+
 -paradigm: flas-1
  -flex: <3>.<.>
   gramm: 
@@ -7699,6 +9252,44 @@
   paradigm: ipf-ind-pass
   paradigm: imper-act-sg-b-consonant
   paradigm: imper-act-pl-consonant
+
+-paradigm: vras-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+  paradigm: ptcp-1
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <3>.v<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <3>.w<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+
 -paradigm: vras-1
  -flex: <3>.<.>
   gramm: 
@@ -7717,6 +9308,7 @@
   gramm: 
   paradigm: pres-ind-pass
   paradigm: ipf-ind-pass
+
 -paradigm: dhjes
  -flex: <0>.<.>
   gramm: 
@@ -7766,6 +9358,7 @@
   paradigm: pres-adm-act-nonst
   paradigm: ipf-adm-act
   paradigm: ipf-adm-act-nonst,Gheg
+
 -paradigm: dhjes-1
  -flex: <2>.<.>
   gramm: 
@@ -7784,6 +9377,7 @@
   gramm: 
   paradigm: pres-ind-pass
   paradigm: ipf-ind-pass
+
 -paradigm: shoh
  -flex: <0>.<.>
   gramm: 
@@ -7809,8 +9403,7 @@
   paradigm: imper-act-pl-consonant
  -flex: <3>.<.>
   gramm: 
-  paradigm: aor-ind-act-1-2-sg-b
-  paradigm: aor-ind-act-3-sg-c
+  paradigm: aor-ind-act-1-3-sg
   paradigm: aor-ind-act-pl-a
   paradigm: aor-ind-pass
   paradigm: ptcp-1
@@ -7822,13 +9415,43 @@
  -flex: <4>.<.>
   gramm: 
   paradigm: aor-ind-act-2-sg
+
+-paradigm: shoh-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-b-dia-bpr
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+  paradigm: ptcp-1
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+
 -paradigm: jap
  -flex: <0>.<.>
   gramm: 
   paradigm: pres-ind-act-1-sg-b
   paradigm: pres-ind-act-1-3-pl-d
   paradigm: pres-sbjv-act-3-sg-b
-  paradigm: pres-sbjv-act-2-sg
  -flex: <0>.ë<.>
   gramm: 
   paradigm: pres-sbjv-act-2-sg
@@ -7877,6 +9500,42 @@
  -flex: <6>.<.>
   gramm: 
   paradigm: imper-act-sg-b-consonant
+
+-paradigm: jap-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-1-3-pl-d
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: pres-ind-act-2-pl
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-b-dia-bpr
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+ -flex: <5>.<.>
+  gramm: 
+  paradigm: imper-act-sg-a-dia-bpr
+  paradigm: imper-act-pl-dia-bpr
+
 -paradigm: pi
  -flex: <0>.<.>
   gramm: 
@@ -7911,6 +9570,45 @@
   gramm: 
   paradigm: pres-ind-pass
   paradigm: ipf-ind-pass
+
+-paradigm: pi-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: pres-sbjv-act-3-sg-c-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <0>.v<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.w<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+
 -paradigm: pi-1
  -flex: <0>.<.>
   gramm: 
@@ -7930,6 +9628,34 @@
   gramm: 
   paradigm: pres-ind-pass
   paradigm: ipf-ind-pass
+
+
+-paradigm: pi-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <0>.v<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+ -flex: <0>.w<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+
 -paradigm: di
  -flex: <0>.<.>
   gramm: 
@@ -7967,6 +9693,42 @@
  -flex: <2>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
+
+-paradigm: di-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-a
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-3-sg-a
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <1>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-b-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+
 -paradigm: di-1
  -flex: <1>.h<.>
   gramm: 
@@ -7987,9 +9749,43 @@
  -flex: <2>.ë<.>
   gramm: 
   paradigm: aor-ind-act-pl-b
- -flex: <3>.<.>
+
+-paradigm: fle-dia-bpr
+ -flex: <0>.<.>
   gramm: 
-  paradigm: ptcp-4
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-a
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-3-sg-b-dia-bpr
+ -flex: <1>.n<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <1>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <3>.<.>
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl-dia-bpr
 
 -paradigm: shtie
  -flex: <0>.<.>
@@ -8066,6 +9862,38 @@
   gramm: nonst
   paradigm: aor-ind-act-3-sg-a
 
+-paradigm: shtie-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-3-sg-b
+ -flex: <0>.n<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: imper-act-sg-b-consonant
+  paradigm: imper-act-pl-consonant
+ -flex: <2>.<.>
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-pl-b-dia-bpr
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+
 -paradigm: zë
  -flex: <0>.<.>
   gramm: 
@@ -8101,6 +9929,81 @@
   paradigm: aor-ind-act-pl-a
   paradigm: aor-ind-pass
  -flex: <5>.<.>
+  gramm: 
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: imper-act-sg-b-consonant
+
+-paradigm: vë-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: aor-ind-pass
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: imper-act-pl-consonant
+ -flex: <1>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <1>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <1>.innë
+  gramm: 3,pl,ipf,ind,act
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: imper-act-sg-b-consonant
+
+-paradigm: zë-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: imper-act-pl-consonant
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-3-sg-b
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <5>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <5>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <6>.<.>
   gramm: 
   paradigm: pres-sbjv-act-3-sg-b
   paradigm: imper-act-sg-b-consonant
@@ -8169,6 +10072,45 @@
   paradigm: pres-sbjv-act-3-sg-b
   paradigm: imper-act-sg-b-consonant
 
+-paradigm: lë-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-sbjv-act-2-sg
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: imper-act-pl-vowel
+ -flex: <1>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-b-dia-bpr
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: imper-act-sg-b
+  paradigm: ipf-ind-act-b-dia-bpr
+
 -paradigm: ha
  -flex: <0>.<.>
   gramm: 
@@ -8206,6 +10148,39 @@
   gramm: 
   paradigm: aor-ind-pass
   paradigm: pres-opt-act-a
+
+-paradigm: ha-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-3-sg-b
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: ipf-ind-act-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-3-sg-a
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <0>.γ<.>
+  gramm: priaz
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-a
+
 -paradigm: ha-1
  -flex: <0>.h<.>
   gramm: 
@@ -8303,6 +10278,37 @@
   gramm: nonst
   paradigm: pres-opt-act-b
 
+-paradigm: dua-dia-bpr
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-sg-b
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-3-sg-c-dia-bpr
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl
+ -flex: <0>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass-dia-bpr
+  paradigm: ipf-ind-pass-dia-bpr
+  paradigm: imper-pass-sg
+  paradigm: imper-pass-pl
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-3-sg-b
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <4>.
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-dia-bpr
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-b-dia-bpr
+  paradigm: ipf-ind-act-b-dia-bpr
+
 -paradigm: due
  -flex: <0>.<.>
   gramm: 
@@ -8383,6 +10389,35 @@
  -flex: <0>.ë<.>
   gramm: 
   paradigm: pres-ind-act-1-3-pl-a-nonst
+
+-paradigm: eci-dia-bpr
+ -flex: <0>.i
+  gramm: 1,sg,pres,ind,act
+ -flex: <0>.
+  gramm: 1,sg,pres,ind,act
+ -flex: <0>.ën
+  gramm: 2,sg,pres,ind,act
+ -flex: <0>.ën
+  gramm: 3,sg,pres,ind,act
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-2-pl
+  paradigm: pres-ind-act-1-3-pl-b-old
+  paradigm: ipf-ind-act-b-dia-bpr
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a
+  paradigm: pres-sbjv-act-3-sg-b
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+  paradigm: imper-act-pl-vowel
+ -flex: <0>.ë<.>
+  gramm: 
+  paradigm: aor-ind-act-pl-b
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-ind-act-1-3-pl-a-dia-bpr
+  paradigm: pres-sbjv-act-2-sg-dia-bpr
+  paradigm: imper-act-sg-b-consonant
+
 -paradigm: them
  -flex: <0>.m
   gramm: 1,sg,pres,ind,act
@@ -8481,6 +10516,53 @@
   paradigm: ipf-adm-act
   paradigm: ipf-adm-act-nonst,Gheg
   paradigm: pres-opt-act-b
+
+-paradigm: them-dia-bpr
+ -flex: <0>.m
+  gramm: 1,sg,pres,ind,act
+ -flex: <1>.
+  gramm: 2,sg,pres,ind,act
+ -flex: <2>.të
+  gramm: 3,sg,pres,ind,act
+ -flex: <2>.t
+  gramm: 3,sg,pres,ind,act
+ -flex: <0>.më
+  gramm: 1,pl,pres,ind,act
+ -flex: <1>.më
+  gramm: 1,pl,pres,ind,act
+ -flex: <1>.jni
+  gramm: 2,pl,pres,ind,act
+ -flex: <1>.në
+  gramm: 3,pl,pres,ind,act
+ -flex: <2>.në
+  gramm: 3,pl,pres,ind,act
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: imper-act-sg-a
+  paradigm: imper-act-pl-dia-bpr
+ -flex: <1>.h<.>
+  gramm: 
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <1>.γ<.>
+  gramm: georg
+  paradigm: pres-ind-pass
+  paradigm: ipf-ind-pass-dia-bpr
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: ipf-ind-act-b-dia-bpr
+ -flex: <5>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg-b-dia-bpr
+  paradigm: aor-ind-act-3-sg-b-dia-bpr
+  paradigm: aor-ind-act-pl-a
+  paradigm: aor-ind-pass
+
 -paradigm: jam
  -flex: <0>.m
   gramm: 1,sg,pres,ind,act
@@ -8541,6 +10623,44 @@
   paradigm: ipf-adm-act-nonst,Gheg
  -flex: <9>.ë
   gramm: ptcp,nonst
+
+-paradigm: jam-dia-bpr
+ -flex: <0>.m
+  gramm: 1,sg,pres,ind,act
+ -flex: <1>.
+  gramm: 2,sg,pres,ind,act
+ -flex: <2>.të//<2>.t
+  gramm: 3,sg,pres,ind,act
+ -flex: <1>.mi
+  gramm: 1,pl,pres,ind,act
+ -flex: <3>.mi
+  gramm: 1,pl,pres,ind,act
+ -flex: <1>.ni
+  gramm: 2,pl,pres,ind,act
+ -flex: <3>.ni
+  gramm: 2,pl,pres,ind,act
+ -flex: <0>.në
+  gramm: 3,pl,pres,ind,act
+ -flex: <1>.m
+  gramm: 1,sg,pres,sbjv,act
+ -flex: <1>.sh
+  gramm: 2,sg,pres,sbjv,act
+ -flex: <1>.të
+  gramm: 3,sg,pres,sbjv,act
+ -flex: <1>.në
+  gramm: 3,pl,pres,sbjv,act
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: imper-act-sg-b-vowel
+  paradigm: imper-act-pl-vowel
+ -flex: <4>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <5>.<.>
+  gramm: 
+  paradigm: ipf-ind-act-c
+  paradigm: ipf-ind-act-b-dia-bpr
 
 -paradigm: kam
  -flex: <0>.m
@@ -8604,6 +10724,40 @@
   gramm: 
   paradigm: pres-opt-act-b
 
+-paradigm: kam-dia-bpr
+ -flex: <0>.m
+  gramm: 1,sg,pres,ind,act
+ -flex: <1>.
+  gramm: 2,sg,pres,ind,act
+ -flex: <0>.
+  gramm: 3,sg,pres,ind,act
+ -flex: <4>.mi
+  gramm: 1,pl,pres,ind,act
+ -flex: <4>.ni
+  gramm: 2,pl,pres,ind,act
+ -flex: <0>.në
+  gramm: 3,pl,pres,ind,act
+ -flex: <1>.m
+  gramm: 1,sg,pres,sbjv,act
+ -flex: <1>.sh
+  gramm: 2,sg,pres,sbjv,act
+ -flex: <1>.të
+  gramm: 3,sg,pres,sbjv,act
+ -flex: <1>.në
+  gramm: 3,pl,pres,sbjv,act
+ -flex: <1>.j
+  gramm: 2,sg,imp,act
+ -flex: <1>.jni
+  gramm: 2,pl,imp,act
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <3>.<.>
+  gramm: 
+  paradigm: ipf-ind-act-c
+  paradigm: ipf-ind-act-b-dia-bpr
+
 -paradigm: vete
  -flex: <0>.<.>
   gramm: 
@@ -8642,3 +10796,30 @@
  -flex: <4>.<.>
   gramm: 
   paradigm: ptcp-3
+
+-paradigm: vete-dia-bpr
+ -flex: <0>.tem//<0>.tëm//<0>.tam
+  gramm: 1,sg,pres,ind,act
+ -flex: <0>.te//<0>.të
+  gramm: 2,sg,pres,ind,act
+ -flex: <0>.te//<0>.të
+  gramm: 3,sg,pres,ind,act
+ -flex: <0>.<.>
+  gramm: 
+  paradigm: pres-ind-act-1-3-pl-b
+  paradigm: pres-ind-act-2-pl-dia-bpr
+  paradigm: pres-sbjv-act-2-sg
+  paradigm: pres-sbjv-act-3-sg-c-dia-bpr
+ -flex: <1>.<.>
+  gramm: 
+  paradigm: ipf-ind-act-b-dia-bpr
+ -flex: <2>.<.>
+  gramm: 
+  paradigm: aor-ind-act-1-2-sg
+  paradigm: aor-ind-act-3-sg-a-dia-bpr
+  paradigm: ptcp-3
+  paradigm: pres-adm-act-dia-bpr
+  paradigm: ipf-adm-act-dia-bpr
+ -flex: <3>.<.>
+  gramm:
+  paradigm: aor-ind-act-pl-a
