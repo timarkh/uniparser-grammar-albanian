@@ -1137,7 +1137,7 @@ trans_ukr: вівця
 -lexeme
 lex: ndër [der]
 stem: der.
-gramm: PR,alb,dia_bpr
+gramm: PR,alb,with_acc,dia_bpr
 paradigm: unchangeable
 trans_en: between, among; in
 trans_ru: среди, между; в
@@ -1492,7 +1492,7 @@ trans_ru: доллар
 trans_ukr: долар
 
 -lexeme
-lex: dolo
+lex: Dolo
 stem: dolora.//doloro.|dolo.|dol.
 gramm: NOUN,f,anim,prop,dia_bpr
 paradigm: 3g-dia-bpr
@@ -1752,7 +1752,7 @@ trans_ukr: штани
 -lexeme
 lex: ndër [dër]
 stem: dër.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_acc,alb,dia_bpr
 paradigm: unchangeable
 trans_en: among
 trans_ru: среди
@@ -2013,7 +2013,7 @@ trans_ukr: терти
 
 -lexeme
 lex: nga [ga]
-stem: ga.//gë.
+stem: ga.//gë.//nga.
 gramm: PR,with_nom,alb
 paradigm: unchangeable
 trans_en: from, out of
@@ -2113,17 +2113,17 @@ trans_ru: живой
 trans_ukr: живий
 
 -lexeme
-lex: gjegjem [gjegjem] 
+lex: gjegj [gjegj] 
 stem: gjegj.
-gramm: V,med,alb,dia_bpr
-paradigm: hap-1-dia-bpr
+gramm: V,vt,vi,alb,dia_bpr
+paradigm: hap-dia-bpr
 paradigm: ptcp-3
 trans_en: hear
 trans_ru: слышать
 trans_ukr: чути
 
 -lexeme
-lex: gjëlbërohem [gjelbëronem]
+lex: gjëlbëroj [gjelbëron]
 stem: gjilbëro.//gjelbëro.|gjilbërojt.//gjelbërojt.|gjilbëru.//gjelbëru.
 gramm: V,med,alb,deriv,dia_bpr
 paradigm: lexoj-1-dia-bpr
@@ -3381,7 +3381,7 @@ trans_ukr: відро
 -lexeme
 lex: kazandis 
 stem: kazandis.
-gramm: V,vt,bulg/gag,dua_bpr
+gramm: V,vt,bulg/gag,dia_bpr
 paradigm: hap-dia-bpr
 trans_en: earn
 trans_ru: зарабатывать
@@ -3390,7 +3390,7 @@ trans_ukr: заробляти
 -lexeme
 lex: kazandis 
 stem: kazandɨs.
-gramm: V,vt,bulg/gag,dua_bpr,georg
+gramm: V,vt,bulg/gag,dia_bpr,georg
 paradigm: hap-dia-bpr
 trans_en: earn
 trans_ru: зарабатывать
@@ -3537,7 +3537,7 @@ trans_ukr: солом'яна подушка
 
 -lexeme
 lex: kishë [klishë] 
-stem: klishëra.|klishë.|klishi.|klish.
+stem: klishëra.//klishërë.|klishë.//klishi.|klishi.|klish.
 gramm: NOUN,f,inanim,lat,dia_bpr
 paradigm: 3b-dia-bpr
 paradigm: 5a-dia-bpr
@@ -4392,7 +4392,7 @@ trans_ukr: вівці (стадо)
 -lexeme
 lex: rrotull [llotur]
 stem: llotur.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_abl,alb,dia_bpr
 paradigm: unchangeable
 trans_en: around
 trans_ru: вокруг
@@ -4484,7 +4484,7 @@ trans_ukr: (к/для/від) мене + їй/йому/йому
 -lexeme
 lex: me [ma]
 stem: ma.
-gramm: PR,dia_bpr
+gramm: PR,with_acc,with_loc,alb,dia_bpr
 paradigm: unchangeable
 trans_en: with
 trans_ru: с
@@ -4606,7 +4606,7 @@ trans_ukr: думати
 -lexeme
 lex: mbi [mar]
 stem: mar.//mër.
-gramm: PR,dia_bpr
+gramm: PR,with_abl,dia_bpr
 paradigm: unchangeable
 trans_en: on, over
 trans_ru: на, над
@@ -4826,7 +4826,7 @@ trans_ukr: захищати
 -lexeme
 lex: mbë [mbu]
 stem: mbu.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_acc,with_loc,alb,dia_bpr
 paradigm: unchangeable
 trans_en: on
 trans_ru: на
@@ -5614,15 +5614,6 @@ trans_ru: завтрашний день
 trans_ukr: завтрашній день
 
 -lexeme
-lex: nga [nga]
-stem: nga.
-gramm: PR,with_nom,alb
-paradigm: unchangeable
-trans_en: from, toward
-trans_ru: из, от, к
-trans_ukr: з, від, до
-
--lexeme
 lex: ngarkoj [ngarkon]
 stem: ngarko.|ngarkojt.|ngarku.
 gramm: V,vt,lat,dia_bpr
@@ -5980,7 +5971,7 @@ trans_ukr: ой
 -lexeme
 lex: pa [pa]
 stem: pa.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_acc,alb,dia_bpr
 paradigm: unchangeable
 trans_en: without
 trans_ru: без
@@ -6117,7 +6108,7 @@ trans_ukr: російською
 -lexeme
 lex: pas [pas]
 stem: pas.//paz.//pës.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_abl,alb,dia_bpr
 paradigm: unchangeable
 trans_en: after; behind
 trans_ru: после; за
@@ -6718,7 +6709,7 @@ trans_ukr: працювати
 -lexeme
 lex: për [për]
 stem: për.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_acc,alb,dia_bpr
 paradigm: unchangeable
 trans_en: for, about
 trans_ru: для, за, о
@@ -6763,7 +6754,7 @@ trans_ukr: розносити, розкидати
 -lexeme
 lex: përposh [përposh]
 stem: përposh.
-gramm: PR,alb,deriv,dia_bpr
+gramm: PR,with_abl,alb,deriv,dia_bpr
 paradigm: unchangeable
 trans_en: under, below
 trans_ru: под
@@ -6955,7 +6946,7 @@ trans_ru: разглядывать
 trans_ukr: розглядати
 
 -lexeme
-lex: reni
+lex: Reni
 stem: NOSTEM.|reni.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 1a-dia-bpr
@@ -7390,7 +7381,7 @@ trans_ru: сундук
 trans_ukr: скриня
 
 -lexeme
-lex: seviramorsk
+lex: Seviramorsk
 stem: NOSTEM.|seviramorsk.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 2a-dia-bpr
@@ -7567,6 +7558,15 @@ paradigm: lexoj-dia-bpr
 trans_en: write
 trans_ru: писать
 trans_ukr: писати
+
+-lexeme
+lex: shkruar [shkrurë]
+stem: shkrurë.|shkrur.
+gramm: A,lat,deriv,dia_bpr
+paradigm: adj-2-1
+trans_en: written
+trans_ru: написанный
+trans_ukr: написаний
 
 -lexeme
 lex: shkumbë [shkumb] 
@@ -7771,7 +7771,7 @@ trans_ru: семья
 trans_ukr: сім'я
 
 -lexeme
-lex: petrazavotsk
+lex: Petrazavotsk
 stem: NOSTEM.|petrazavotsk.//petrazawotsk.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 2a-dia-bpr
@@ -7780,7 +7780,7 @@ trans_ru: Петрозаводск (город)
 trans_ukr: Петрозаводськ (місто)
 
 -lexeme
-lex: ternopol 
+lex: Ternopol 
 stem: NOSTEM.|ternopol.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 1a-dia-bpr
@@ -7789,7 +7789,7 @@ trans_ru: Тернополь (город)
 trans_ukr: Тернопіль (місто)
 
 -lexeme
-lex: simferopal 
+lex: Simferopal 
 stem: NOSTEM.|simferopal.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 1a-dia-bpr
@@ -7825,7 +7825,7 @@ trans_ru: наверху, сверху
 trans_ukr: нагорі, зверху
 
 -lexeme
-lex: sivastopal
+lex: Sivastopal
 stem: NOSTEM.|sivastopal.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 1a-dia-bpr
@@ -8113,7 +8113,7 @@ trans_ukr: частка кон'юнктиву + його/її/це
 -lexeme
 lex: tek [ta]
 stem: ta.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_nom,alb,dia_bpr
 paradigm: unchangeable
 trans_en: to, at
 trans_ru: к, у
@@ -8208,7 +8208,7 @@ trans_ukr: тачка
 -lexeme
 lex: tej [tej]
 stem: tej.
-gramm: PR,alb,dia_bpr
+gramm: PR,with_abl,alb,dia_bpr
 paradigm: unchangeable
 trans_en: beyond, on the other side
 trans_ru: по ту сторону
@@ -8417,13 +8417,23 @@ trans_ru: виноградный пресс
 trans_ukr: виноградний прес
 
 -lexeme
-lex: Tjushki
+lex: Tyshki
 stem: NOSTEM.|tjushki.//tyshki.
 gramm: NOUN,f,inanim,prop,dia_bpr
 paradigm: 3d-dia-bpr
 trans_en: Tyushki (village)
 trans_ru: Тюшки (село)
 trans_ukr: Тюшки (село)
+
+-lexeme
+lex: tyshkili
+stem: tyshkilini.//tjushkilini.|tjushkili.//tyshkili.
+gramm: NOUN,m,anim,prop,deriv,dia_bpr
+paradigm: 3d-dia-bpr
+paradigm: 5a-dia-bpr
+trans_en: villagers from Tyushki
+trans_ru: жители села Тюшки
+trans_ukr: жителі села Тюшки
 
 -lexeme
 lex: ftohtë [ftoftë]
@@ -8629,7 +8639,7 @@ trans_ukr: три
 -lexeme
 lex: tre [tri]
 stem: trɨ.
-gramm: NUM,alb,dia_bpr,georg.
+gramm: NUM,alb,dia_bpr,georg
 paradigm: 5b-dia-bpr
 trans_en: three
 trans_ru: три
@@ -9447,7 +9457,7 @@ trans_ukr: печінка; легені
 -lexeme
 lex: xhybre
 stem: NOSTEM.|xhybre.
-gramm: NOUN,f,inanim,bulg/gag,dua_bpr
+gramm: NOUN,f,inanim,bulg/gag,dia_bpr
 paradigm: 3d-dia-bpr
 trans_en: grace pomace
 trans_ru: виноградные выжимки
@@ -9829,6 +9839,15 @@ trans_ru: прялка
 trans_ukr: прядка
 
 -lexeme
+lex: shllakobllok
+stem: NOSTEM.|shllakobllok.
+gramm: NOUN,m,inanim,rus,dia_bpr
+paradigm: 2a-dia-bpr
+trans_en: slag block
+trans_ru: шлакоблок
+trans_ukr: шлакоблок
+
+-lexeme
 lex: cili [çili]
 stem: çil.|çil.
 gramm: PRO,alb
@@ -9961,6 +9980,7 @@ paradigm: lexoj-dia-bpr
 trans_en: forget
 trans_ru: забывать
 trans_ukr: забувати
+
 -lexeme
 lex: Gjergj [Georgij]
 stem: NOSTEM.|georgij.|georgi.
@@ -10203,8 +10223,8 @@ trans_ru: Киргизлиев (фамилия)
 trans_ukr: Киргизлієв (прізвище)
 
 -lexeme
-lex: krɨm
-stem: NOSTEM.|krɨm.//крым.
+lex: Krɨm
+stem: NOSTEM.|krɨm.
 gramm: NOUN,m,inanim,prop,dia_bpr
 paradigm: 1a-dia-bpr
 trans_en: Crimea (peninsula)
